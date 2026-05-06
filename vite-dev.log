@@ -1,0 +1,35 @@
+
+> young-shengpai-ui@0.0.1 dev
+> vite --host 127.0.0.1 --port 5173
+
+Port 5173 is in use, trying another one...
+
+  [32m[1mVITE[22m v6.3.5[39m  [2mready in [0m[1m492[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5174[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m02:32:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css[22m
+[2m02:33:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css[22m
+[2m02:33:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HomePage.tsx, /src/styles/index.css[22m
+[2m02:34:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HomePage.tsx, /src/styles/index.css[22m
+[2m02:35:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\MedicalPage.tsx, /src/styles/index.css[22m
+[2m02:41:33[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /@fs/D:\fishwork\src\app\pages\LoginPage.tsx, /@fs/D:\fishwork\src\app\pages\ProfilePage.tsx, /@fs/D:\fishwork\src\app\pages\MedicalPage.tsx, /@fs/D:\fishwork\src\app\pages\MeditationPage.tsx, /@fs/D:\fishwork\src\app\pages\HealthReportPage.tsx, /@fs/D:\fishwork\src\app\pages\HabitPage.tsx, /@fs/D:\fishwork\src\app\pages\SleepPage.tsx, /@fs/D:\fishwork\src\app\components\Mascot.tsx, /@fs/D:\fishwork\src\app\pages\HomePage.tsx[22m
+[2m02:42:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /@fs/D:\fishwork\src\app\pages\DiaryPage.tsx[22m
+[2m02:43:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\LoginPage.tsx, /src/styles/index.css[22m
+[2m02:43:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\LoginPage.tsx, /src/styles/index.css[22m
+[2m02:44:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HomePage.tsx, /src/styles/index.css[22m
+[2m02:44:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HomePage.tsx, /src/styles/index.css[22m
+[2m02:45:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\MedicalPage.tsx, /src/styles/index.css[22m
+[2m02:45:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\MedicalPage.tsx, /src/styles/index.css[22m
+[2m02:46:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HealthReportPage.tsx, /src/styles/index.css[22m
+[2m02:46:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HealthReportPage.tsx, /src/styles/index.css[22m
+[2m02:47:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HabitPage.tsx, /src/styles/index.css[22m
+[2m02:47:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\HabitPage.tsx, /src/styles/index.css[22m
+[2m02:48:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\ProfilePage.tsx, /src/styles/index.css[22m
+[2m02:49:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\ProfilePage.tsx, /src/styles/index.css[22m
+[2m02:49:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\SleepPage.tsx, /src/styles/index.css[22m
+[2m02:50:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\SleepPage.tsx, /src/styles/index.css[22m
+[2m02:50:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\MeditationPage.tsx, /src/styles/index.css[22m
+[2m02:51:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\MeditationPage.tsx, /src/styles/index.css[22m
+[2m02:52:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\DiaryPage.tsx, /src/styles/index.css[22m
+[2m02:52:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\fishwork\src\app\pages\DiaryPage.tsx, /src/styles/index.css[22m
