@@ -1,11 +1,82 @@
+﻿# YOUNG生派（前后端一体化开发基线）
 
-  # 严格复刻设计图
+本仓库包含：
+- 前端：React + Vite + TypeScript（移动端高保真页面）
+- 后端：FastAPI（统一 API、业务服务层、LLM 网关占位）
 
-  This is a code bundle for 严格复刻设计图. The original project is available at https://www.figma.com/design/wFvxePaxstRoPFY5Y53dpM/%E4%B8%A5%E6%A0%BC%E5%A4%8D%E5%88%BB%E8%AE%BE%E8%AE%A1%E5%9B%BE.
+## 目录结构
 
-  ## Running the code
+```txt
+.
+├─ src/                  # 前端源码
+├─ server/               # 后端源码（FastAPI）
+│  ├─ app/
+│  │  ├─ api/v1/routes   # 各业务路由
+│  │  ├─ services        # 业务服务层
+│  │  ├─ llm             # 国产大模型网关适配层
+│  │  ├─ schemas         # 通用响应模型
+│  │  └─ core/db         # 配置、日志、数据库
+│  └─ requirements.txt
+└─ docs/
+```
 
-  Run `npm i` to install the dependencies.
+## 前端启动
 
-  Run `npm run dev` to start the development server.
-  
+1. 安装依赖
+```bash
+npm install
+```
+
+2. 创建前端环境变量
+```bash
+cp .env.example .env
+```
+
+3. 启动
+```bash
+npm run dev
+```
+
+## 后端启动（本地开发）
+
+1. 创建虚拟环境并安装依赖
+```bash
+cd server
+python -m venv .venv
+.venv\\Scripts\\activate
+pip install -r requirements.txt
+```
+
+2. 配置环境变量
+```bash
+copy .env.example .env
+```
+
+3. 启动服务
+```bash
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+4. 健康检查
+- `GET http://127.0.0.1:8000/healthz`
+- `GET http://127.0.0.1:8000/docs`
+
+## 当前已落地能力（第一阶段）
+
+- 后端统一响应结构：`code/message/data/request_id`
+- 路由前缀：`/api/v1`
+- 已覆盖页面对应接口：
+  - 认证：`/auth/login`
+  - 首页：`/dashboard/home-summary`
+  - 医知问答：`/ai/medical-qa`
+  - 养生小报童：`/reports/daily-generate`, `/reports/daily-latest`
+  - 安眠小侦探：`/sleep/records`, `/sleep/report-generate`
+  - 打卡小星球：`/habits`, `/habits/{id}/checkin`, `/habits/stats`
+  - 梦乡导航员：`/meditation/scenes`, `/meditation/session/start|end`
+  - 日记小阁楼：`/journal/entries`, `/journal/insight-generate`
+  - 我的：`/users/me`, `/users/weekly-trend`
+- 国产模型网关接口（当前为 mock，可替换真实供应商）
+
+## 技术文档
+
+详见：[docs/YOUNG生派整套开发技术方案.md](/D:/fishwork/docs/YOUNG生派整套开发技术方案.md)

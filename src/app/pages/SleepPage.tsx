@@ -1,69 +1,60 @@
-import { MobilePage, Card } from '../components/MobilePage';
-import { PageHero } from '../components/designSystem';
+﻿import { useState } from "react";
+
+import { MobilePage, Card } from "../components/MobilePage";
+import { PageHero } from "../components/designSystem";
+import { api } from "../services/api";
 
 export function SleepPage() {
+  const [form, setForm] = useState({ date: new Date().toISOString().slice(0, 10), bedtime: "23:30", wakeup_time: "07:00", wake_count: 1 });
+  const [report, setReport] = useState<any>(null);
+  const [error, setError] = useState("");
+
+  const generate = async () => {
+    try {
+      setError("");
+      await api.sleepRecordCreate(form);
+      const data = await api.sleepReportGenerate(form);
+      setReport(data);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "生成报告失败");
+    }
+  };
+
   return (
     <MobilePage activeTab="home">
-      <div style={{ padding: '8px 8px 0' }}>
+      <div style={{ padding: "8px 12px 0" }}>
         <PageHero title="安眠小侦探" subtitle="睡眠评估与建议" mascotVariant="sleep" />
-
-        <Card style={{ borderRadius: '20px', padding: '13px' }}>
-          <div style={{ fontSize: '16px', fontWeight: 700, color: '#1F2522' }}>睡眠记录表</div>
-          <p style={{ margin: '6px 0 10px', color: '#6A7270', fontSize: '11px' }}>填写昨晚的睡眠情况，获取专属睡眠评估与建议</p>
-
-          <div style={{ display: 'grid', gap: '8px' }}>
-            {[
-              ['日期', '2026-05-05'],
-              ['昨晚入睡时间', '23:30'],
-              ['今日醒来时间', '07:00'],
-              ['夜间醒来次数', '1次'],
-            ].map(([k, v]) => (
-              <div key={k as string} style={{ display: 'grid', gridTemplateColumns: '108px 1fr 10px', alignItems: 'center', gap: '8px', minHeight: '32px' }}>
-                <span style={{ fontSize: '12px', color: '#2E3532' }}>{k as string}</span>
-                <span style={{ fontSize: '12px', color: '#737B78', background: '#F7F9F8', borderRadius: '10px', height: '32px', lineHeight: '32px', padding: '0 10px' }}>{v as string}</span>
-                <span style={{ color: '#AAB1B6' }}>›</span>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '108px 1fr', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#2E3532' }}>是否做梦</span>
-            <div style={{ display: 'flex', gap: '6px' }}>
-              {['没有', '偶尔', '经常'].map((t, i) => (
-                <button key={t} style={{ border: i === 1 ? '1px solid #63B56B' : '1px solid #D7DEDB', background: '#fff', borderRadius: '999px', height: '28px', padding: '0 12px', fontSize: '12px', color: i === 1 ? '#3F9A52' : '#69726D' }}>{t}</button>
-              ))}
+        <Card style={{ borderRadius: "20px", padding: "14px" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700 }}>睡眠记录表</div>
+          {([
+            ["日期", "date"],
+            ["昨晚入睡时间", "bedtime"],
+            ["今日醒来时间", "wakeup_time"],
+            ["夜间醒来次数", "wake_count"],
+          ] as const).map(([label, key]) => (
+            <div key={key} style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "100px 1fr", gap: "8px", alignItems: "center" }}>
+              <span style={{ fontSize: "12px", color: "#4f5a54" }}>{label}</span>
+              <input
+                value={String(form[key])}
+                onChange={(e) => setForm((prev) => ({ ...prev, [key]: key === "wake_count" ? Number(e.target.value) : e.target.value }))}
+                style={{ border: "1px solid #e5ebe7", borderRadius: "10px", height: "34px", padding: "0 10px" }}
+              />
             </div>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '108px 1fr', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#2E3532' }}>精神状态</span>
-            <div style={{ display: 'flex', gap: '6px' }}>
-              {['疲惫', '一般', '良好'].map((t, i) => (
-                <button key={t} style={{ border: i === 1 ? '1px solid #63B56B' : '1px solid #D7DEDB', background: '#fff', borderRadius: '999px', height: '28px', padding: '0 12px', fontSize: '12px', color: i === 1 ? '#3F9A52' : '#69726D' }}>{t}</button>
-              ))}
-            </div>
-          </div>
-
-          <button style={{ marginTop: '10px', width: '100%', height: '46px', borderRadius: '999px', border: 'none', background: 'linear-gradient(120deg,#66B96C,#4EA85E)', color: '#fff', fontSize: '15px', fontWeight: 700 }}>
+          ))}
+          <button onClick={generate} style={{ marginTop: "12px", width: "100%", border: "none", borderRadius: "24px", height: "48px", background: "#55B765", color: "#fff", fontWeight: 700, fontSize: "30px" }}>
             生成睡眠报告
           </button>
+          {error ? <p style={{ color: "#d34a4a", fontSize: "12px" }}>{error}</p> : null}
         </Card>
 
-        <Card style={{ marginTop: '10px', borderRadius: '20px', padding: '12px' }}>
-          <div style={{ fontSize: '16px', fontWeight: 700, color: '#1F2522' }}>今日睡眠报告</div>
-          <div style={{ marginTop: '10px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-            <div style={{ background: '#EFF6FF', borderRadius: '12px', padding: '10px' }}>
-              <div style={{ fontSize: '11px', color: '#6F7A86' }}>睡眠时长</div>
-              <div style={{ marginTop: '2px', fontSize: '20px', color: '#4F87D5', fontWeight: 700 }}>7.5小时</div>
-            </div>
-            <div style={{ background: '#FFF7E8', borderRadius: '12px', padding: '10px' }}>
-              <div style={{ fontSize: '11px', color: '#7A6D53' }}>睡眠评分</div>
-              <div style={{ marginTop: '2px', fontSize: '20px', color: '#D2A436', fontWeight: 700 }}>78分</div>
-            </div>
-          </div>
-        </Card>
+        {report ? (
+          <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
+            <div style={{ fontSize: "28px", fontWeight: 800, color: "#2f76d8" }}>{report.duration_hours}小时</div>
+            <div style={{ fontSize: "28px", fontWeight: 800, color: "#ce9d2e" }}>{report.score}分</div>
+            <p style={{ fontSize: "12px", color: "#5f6a64" }}>{report.summary}</p>
+          </Card>
+        ) : null}
       </div>
     </MobilePage>
   );
 }
-
