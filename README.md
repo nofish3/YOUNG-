@@ -61,6 +61,21 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 - `GET http://127.0.0.1:8000/healthz`
 - `GET http://127.0.0.1:8000/docs`
 
+## API Key 配置（国产模型）
+
+在 `server/.env` 中配置以下字段：
+
+- `LLM_PROVIDER`：`mock` 或 `remote`
+- `LLM_BASE_URL`：你的模型网关/厂商接口地址
+- `LLM_API_KEY`：通用 API Key（优先）
+- `LLM_MODEL`：模型名称
+- 可选厂商键位：`QWEN_API_KEY`、`DEEPSEEK_API_KEY`、`GLM_API_KEY`、`MOONSHOT_API_KEY`
+
+说明：
+
+- 线上建议只在后端保存密钥，不要在前端环境变量中保存模型密钥。
+- 前端只需要 `VITE_API_BASE_URL` 指向后端 API。
+
 ## 当前已落地能力（第一阶段）
 
 - 后端统一响应结构：`code/message/data/request_id`

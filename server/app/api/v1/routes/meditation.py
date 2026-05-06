@@ -1,5 +1,5 @@
-from pydantic import BaseModel
 from fastapi import APIRouter
+from pydantic import BaseModel
 
 from app.schemas.common import ApiResponse
 

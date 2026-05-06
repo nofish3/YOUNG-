@@ -22,6 +22,19 @@ export function LoginPage() {
     }
   };
 
+  const onExperience = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      await api.login("体验用户");
+      navigate("/home");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "进入体验版失败，请稍后再试");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <MobilePage>
       <div style={{ padding: "18px 16px" }}>
@@ -47,7 +60,8 @@ export function LoginPage() {
             {loading ? "登录中..." : "微信一键登录"}
           </button>
           <button
-            onClick={() => navigate("/home")}
+            onClick={onExperience}
+            disabled={loading}
             style={{
               marginTop: "14px",
               width: "100%",
