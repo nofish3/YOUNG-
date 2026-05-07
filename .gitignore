@@ -7,3 +7,10 @@ __pycache__/
 .env
 server/.env
 server/*.db
+*.log
+*.out
+*.err
+*.db-journal
+server/pytest-cache-files-*/
+data/
+var/
