@@ -13,6 +13,7 @@ const scenes = [
 function SceneThumb({ id, bg }: { id: string; bg: string }) {
   return (
     <div style={{ height: "104px", background: bg, position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0))" }} />
       {id === "forest" && (
         <>
           <div style={{ position: "absolute", left: "8px", bottom: "-8px", width: "70px", height: "44px", background: "#B9D7B6", borderRadius: "999px" }} />
@@ -59,8 +60,9 @@ export function MeditationPage() {
           <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 1. 场景选择</div>
           <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
             {scenes.map((s) => (
-              <button key={s.id} onClick={() => setScene(s.id)} style={{ borderRadius: "14px", border: s.id === scene ? "2px solid #61BD69" : "1px solid #E6EBE8", background: "#fff", padding: "0", overflow: "hidden", cursor: "pointer", textAlign: "left", boxShadow: s.id === scene ? "0 8px 18px rgba(97,189,105,0.14)" : "none" }}>
+              <button key={s.id} onClick={() => setScene(s.id)} style={{ borderRadius: "14px", border: s.id === scene ? "2px solid #61BD69" : "1px solid #E6EBE8", background: "#fff", padding: "0", overflow: "hidden", cursor: "pointer", textAlign: "left", boxShadow: s.id === scene ? "0 8px 18px rgba(97,189,105,0.14)" : "none", position: "relative" }}>
                 <SceneThumb id={s.id} bg={s.bg} />
+                <span style={{ position: "absolute", right: "8px", top: "8px", width: "20px", height: "20px", borderRadius: "999px", border: s.id === scene ? "none" : "2px solid rgba(255,255,255,0.92)", background: s.id === scene ? "#66BD6D" : "rgba(255,255,255,0.35)", color: "#fff", display: "grid", placeItems: "center", fontSize: "12px" }}>{s.id === scene ? "✓" : ""}</span>
                 <div style={{ padding: "8px" }}>
                   <div style={{ fontSize: "16px", fontWeight: 700, color: "#2B3632" }}>{s.title}</div>
                   <div style={{ marginTop: "2px", fontSize: "13px", color: "#747E79", lineHeight: 1.35 }}>{s.desc}</div>

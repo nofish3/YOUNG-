@@ -83,7 +83,7 @@ export function HabitPage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px 14px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "68px 1fr auto", alignItems: "center", gap: "10px" }}>
-            <img src={appAssets.iconCloud} alt="每日八杯水" style={{ width: "64px", height: "64px", objectFit: "contain", background: "#EDF5FF", borderRadius: "999px" }} />
+            <div style={{ width: "64px", height: "64px", borderRadius: "999px", background: "#EDF5FF", display: "grid", placeItems: "center", fontSize: "34px" }} aria-label="每日八杯水">🥛</div>
             <div>
               <div style={{ fontSize: "20px", fontWeight: 700 }}>每日八杯水</div>
               <div style={{ marginTop: "4px", fontSize: "15px", color: "#69726D" }}>已完成 {waterDone} / 8 杯</div>
@@ -165,7 +165,7 @@ export function HabitPage() {
                 <div style={{ fontSize: "16px", color: "#2E3432" }}>连续打卡 🔥</div>
                 <div style={{ marginTop: "8px", color: "#F4A52C", fontSize: "46px", fontWeight: 700 }}>{streakDays}<span style={{ color: "#2D3532", fontSize: "22px" }}>天</span></div>
               </div>
-              <img src={appAssets.iconBook} alt="连续打卡" style={{ width: "72px", height: "72px", objectFit: "contain", justifySelf: "end" }} />
+              <img src={appAssets.iconPlantCup} alt="连续打卡" style={{ width: "72px", height: "72px", objectFit: "contain", justifySelf: "end" }} />
             </div>
             <div style={{ marginTop: "4px", fontSize: "14px", color: "#747D78" }}>继续加油，养成习惯！</div>
           </Card>

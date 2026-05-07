@@ -28,7 +28,7 @@ export function HomePage() {
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
         <Card style={{ minHeight: "182px", borderRadius: "24px", padding: "18px 18px 14px", position: "relative", overflow: "hidden" }}>
-          <h1 style={{ margin: 0, fontSize: "18px", lineHeight: 1.16, fontWeight: 800, color: "#245846", letterSpacing: "-0.01em", width: "62%" }}>Hi, 小养来啦</h1>
+          <h1 style={{ margin: 0, fontSize: "19px", lineHeight: 1.14, fontWeight: 800, color: "#245846", letterSpacing: "-0.01em", width: "56%", whiteSpace: "nowrap" }}>Hi, 小养来啦</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5B6560" }}>今天也要好好照顾自己哦</p>
           <img src={appAssets.mascotDefault} alt="小养" style={{ width: "134px", height: "134px", objectFit: "contain", position: "absolute", right: "10px", bottom: "2px" }} />
           <div style={{ position: "absolute", left: "14px", bottom: "18px", width: "66px", height: "66px", borderRadius: "999px", background: "rgba(143,203,143,0.13)" }} />
