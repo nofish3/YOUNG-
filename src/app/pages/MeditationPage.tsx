@@ -83,12 +83,28 @@ export function MeditationPage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
           <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 3. 正在播放</div>
-          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "86px 1fr auto", gap: "10px", alignItems: "center" }}>
-            <div style={{ width: "82px", height: "62px", borderRadius: "10px", background: "linear-gradient(180deg,#C3DBBF,#89AF85)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.45)" }} />
+          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "92px 1fr auto", gap: "12px", alignItems: "center" }}>
+            <div
+              style={{
+                width: "88px",
+                height: "66px",
+                borderRadius: "10px",
+                background:
+                  "radial-gradient(circle at 24% 28%, rgba(255,255,255,0.22), rgba(255,255,255,0) 46%), linear-gradient(180deg,#C3DBBF,#89AF85)",
+                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.45)",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div style={{ position: "absolute", left: "-6px", right: "-6px", bottom: "-14px", height: "34px", borderRadius: "999px", background: "#70986E" }} />
+              <div style={{ position: "absolute", left: "14px", bottom: "8px", width: "6px", height: "22px", borderRadius: "6px 6px 0 0", background: "#5D825B" }} />
+              <div style={{ position: "absolute", left: "30px", bottom: "8px", width: "8px", height: "28px", borderRadius: "6px 6px 0 0", background: "#527450" }} />
+              <div style={{ position: "absolute", left: "48px", bottom: "8px", width: "6px", height: "18px", borderRadius: "6px 6px 0 0", background: "#6C946A" }} />
+            </div>
             <div>
-              <div style={{ fontSize: "18px", fontWeight: 700 }}>晚安舒缓冥想</div>
-              <div style={{ marginTop: "2px", fontSize: "14px", color: "#6B7470" }}>放松身心，迎接美好睡眠</div>
-              <div style={{ marginTop: "6px", display: "grid", gridTemplateColumns: "34px 1fr 34px", alignItems: "center", gap: "6px", color: "#7D8582", fontSize: "12px" }}>
+              <div style={{ fontSize: "20px", fontWeight: 700, lineHeight: 1.2 }}>晚安舒缓冥想</div>
+              <div style={{ marginTop: "4px", fontSize: "14px", color: "#6B7470" }}>放松身心，迎接美好睡眠</div>
+              <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "34px 1fr 34px", alignItems: "center", gap: "6px", color: "#7D8582", fontSize: "12px" }}>
                 <span>04:32</span>
                 <span style={{ height: "6px", borderRadius: "999px", background: "#E5EAE7", position: "relative" }}>
                   <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "58%", borderRadius: "999px", background: "#63BB69" }} />
@@ -106,7 +122,7 @@ export function MeditationPage() {
                   setPlaying(false);
                 }
               }}
-              style={{ width: "50px", height: "50px", borderRadius: "999px", border: "none", background: "#5AB867", color: "#fff", fontSize: "20px", cursor: "pointer" }}
+              style={{ width: "56px", height: "56px", borderRadius: "999px", border: "none", background: "#5AB867", color: "#fff", fontSize: "22px", cursor: "pointer" }}
             >
               {playing ? "Ⅱ" : "▶"}
             </button>

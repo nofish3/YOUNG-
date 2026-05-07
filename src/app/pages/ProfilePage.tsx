@@ -96,29 +96,29 @@ export function ProfilePage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ fontSize: "16px", fontWeight: 700 }}>本周健康趋势</div>
+            <div style={{ fontSize: "18px", fontWeight: 700 }}>本周健康趋势</div>
             <button onClick={() => setPanel(panel === "trend" ? "none" : "trend")} style={{ border: "none", background: "transparent", color: "#99A2AA", fontSize: "14px", cursor: "pointer" }}>查看详情 ›</button>
           </div>
-          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", textAlign: "center", gap: "8px" }}>
-            <div>
-              <img src={appAssets.iconMoon} style={{ width: "34px", height: "34px", objectFit: "contain" }} />
-              <div style={{ marginTop: "4px", fontSize: "14px" }}>睡眠</div>
-              <div style={{ fontSize: "16px", color: "#3FA75A", fontWeight: 700 }}>{trend.sleep_hours.toFixed(1)}h</div>
+          <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", textAlign: "center", gap: "8px" }}>
+            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+              <img src={appAssets.iconMoon} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
+              <div style={{ marginTop: "4px", fontSize: "15px" }}>睡眠</div>
+              <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.sleep_hours.toFixed(1)}<span style={{ fontSize: "16px" }}>h</span></div>
+            </div>
+            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+              <img src={appAssets.iconSproutCup} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
+              <div style={{ marginTop: "4px", fontSize: "15px" }}>饮食</div>
+              <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.diet}</div>
+            </div>
+            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+              <img src={appAssets.iconSneaker} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
+              <div style={{ marginTop: "4px", fontSize: "15px" }}>运动</div>
+              <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.exercise_times}<span style={{ fontSize: "16px" }}>次</span></div>
             </div>
             <div>
-              <img src={appAssets.iconSproutCup} style={{ width: "34px", height: "34px", objectFit: "contain" }} />
-              <div style={{ marginTop: "4px", fontSize: "14px" }}>饮食</div>
-              <div style={{ fontSize: "16px", color: "#3FA75A", fontWeight: 700 }}>{trend.diet}</div>
-            </div>
-            <div>
-              <img src={appAssets.iconSneaker} style={{ width: "34px", height: "34px", objectFit: "contain" }} />
-              <div style={{ marginTop: "4px", fontSize: "14px" }}>运动</div>
-              <div style={{ fontSize: "16px", color: "#3FA75A", fontWeight: 700 }}>{trend.exercise_times}次</div>
-            </div>
-            <div>
-              <img src={appAssets.iconSmile} style={{ width: "34px", height: "34px", objectFit: "contain" }} />
-              <div style={{ marginTop: "4px", fontSize: "14px" }}>情绪</div>
-              <div style={{ fontSize: "16px", color: "#3FA75A", fontWeight: 700 }}>{trend.mood}</div>
+              <img src={appAssets.iconSmile} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
+              <div style={{ marginTop: "4px", fontSize: "15px" }}>情绪</div>
+              <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.mood}</div>
             </div>
           </div>
         </Card>
