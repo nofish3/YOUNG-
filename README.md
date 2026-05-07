@@ -27,9 +27,14 @@
 npm install
 ```
 
-2. 创建前端环境变量
+2. 创建前端环境变量（推荐）
 ```bash
-cp .env.example .env
+copy .env.example .env.local
+```
+
+建议把 `VITE_API_BASE_URL` 设为：
+```txt
+VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
 ```
 
 3. 启动
@@ -54,12 +59,31 @@ copy .env.example .env
 
 3. 启动服务
 ```bash
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+py -3 -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
+
+或者直接一键启动（已内置）：
+```bash
+.\run_dev.ps1
 ```
 
 4. 健康检查
-- `GET http://127.0.0.1:8000/healthz`
-- `GET http://127.0.0.1:8000/docs`
+- `GET http://127.0.0.1:8001/healthz`
+- `GET http://127.0.0.1:8001/docs`
+
+## 联调推荐顺序（避免按钮无响应）
+
+1. 先启动后端（`server` 目录）
+```bash
+.\run_dev.ps1
+```
+
+2. 再启动前端（仓库根目录）
+```bash
+npm run dev
+```
+
+3. 打开前端地址后，先访问一次登录页，再点首页功能卡
 
 ## API Key 配置（国产模型）
 
