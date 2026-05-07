@@ -1,59 +1,99 @@
 ﻿import { useState } from "react";
 
-import { MobilePage, Card } from "../components/MobilePage";
-import { PageHero } from "../components/designSystem";
+import { appAssets } from "../assets";
+import { Card, MobilePage } from "../components/MobilePage";
 import { api } from "../services/api";
 
 export function SleepPage() {
-  const [form, setForm] = useState({ date: new Date().toISOString().slice(0, 10), bedtime: "23:30", wakeup_time: "07:00", wake_count: 1 });
-  const [report, setReport] = useState<any>(null);
-  const [error, setError] = useState("");
+  const [date, setDate] = useState("2025-05-12");
+  const [bedtime, setBedtime] = useState("23:30");
+  const [wakeup, setWakeup] = useState("07:00");
+  const [wakeCount, setWakeCount] = useState("1次");
+  const [dream, setDream] = useState("偶尔");
+  const [energy, setEnergy] = useState("一般");
+  const [score, setScore] = useState(78);
 
   const generate = async () => {
-    try {
-      setError("");
-      await api.sleepRecordCreate(form);
-      const data = await api.sleepReportGenerate(form);
-      setReport(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "生成报告失败");
-    }
+    const payload = { date, bedtime, wakeup_time: wakeup, wake_count: Number(wakeCount.replace(/[^\d]/g, "")) || 1 };
+    await api.sleepRecordCreate(payload);
+    const res = (await api.sleepReportGenerate(payload)) as { score?: number };
+    if (res?.score) setScore(res.score);
   };
 
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <PageHero title="安眠小侦探" subtitle="睡眠评估与建议" mascotVariant="sleep" />
-        <Card style={{ borderRadius: "20px", padding: "14px" }}>
-          <div style={{ fontSize: "18px", fontWeight: 700 }}>睡眠记录表</div>
-          {([
-            ["日期", "date"],
-            ["昨晚入睡时间", "bedtime"],
-            ["今日醒来时间", "wakeup_time"],
-            ["夜间醒来次数", "wake_count"],
-          ] as const).map(([label, key]) => (
-            <div key={key} style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "100px 1fr", gap: "8px", alignItems: "center" }}>
-              <span style={{ fontSize: "12px", color: "#4f5a54" }}>{label}</span>
-              <input
-                value={String(form[key])}
-                onChange={(e) => setForm((prev) => ({ ...prev, [key]: key === "wake_count" ? Number(e.target.value) : e.target.value }))}
-                style={{ border: "1px solid #e5ebe7", borderRadius: "10px", height: "34px", padding: "0 10px" }}
-              />
+        <div style={{ position: "relative", minHeight: "182px", padding: "18px 6px 0" }}>
+          <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>安眠小侦探</h1>
+          <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>睡眠评估与建议</p>
+          <img src={appAssets.mascotDefault} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-10px", width: "152px", height: "152px", objectFit: "contain" }} />
+        </div>
+
+        <Card style={{ borderRadius: "20px", padding: "12px" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700, color: "#2C3833" }}>睡眠记录表</div>
+          <div style={{ marginTop: "6px", fontSize: "14px", color: "#717A75" }}>填写昨晚的睡眠情况，获取专属睡眠评估与建议</div>
+
+          {[
+            ["日期", date, setDate],
+            ["昨晚入睡时间", bedtime, setBedtime],
+            ["今日醒来时间", wakeup, setWakeup],
+            ["夜间醒来次数", wakeCount, setWakeCount],
+          ].map(([label, value, setter]) => (
+            <div key={label} style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "110px 1fr 14px", alignItems: "center", gap: "8px" }}>
+              <div style={{ color: "#3F4A45", fontSize: "14px" }}>{label}</div>
+              <input value={value as string} onChange={(e) => (setter as (v: string) => void)(e.target.value)} style={{ height: "36px", borderRadius: "10px", border: "1px solid #EEF1EE", background: "#F8FAF8", padding: "0 10px", fontSize: "14px", color: "#5E6763" }} />
+              <span style={{ color: "#A5ADA8" }}>›</span>
             </div>
           ))}
-          <button onClick={generate} style={{ marginTop: "12px", width: "100%", border: "none", borderRadius: "24px", height: "48px", background: "#55B765", color: "#fff", fontWeight: 700, fontSize: "30px" }}>
-            生成睡眠报告
-          </button>
-          {error ? <p style={{ color: "#d34a4a", fontSize: "12px" }}>{error}</p> : null}
+
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "110px 1fr", gap: "8px", alignItems: "center" }}>
+            <div style={{ color: "#3F4A45", fontSize: "14px" }}>是否做梦</div>
+            <div style={{ display: "flex", gap: "6px" }}>
+              {["没有", "偶尔", "经常"].map((t) => (
+                <button key={t} onClick={() => setDream(t)} style={{ flex: 1, borderRadius: "999px", border: t === dream ? "1.5px solid #61BD69" : "1px solid #DDE3DE", background: "#fff", color: t === dream ? "#3A9C56" : "#707A75", height: "32px", fontSize: "13px", cursor: "pointer" }}>{t}</button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "110px 1fr", gap: "8px", alignItems: "center" }}>
+            <div style={{ color: "#3F4A45", fontSize: "14px" }}>精神状态</div>
+            <div style={{ display: "flex", gap: "6px" }}>
+              {["疲惫", "一般", "良好"].map((t) => (
+                <button key={t} onClick={() => setEnergy(t)} style={{ flex: 1, borderRadius: "999px", border: t === energy ? "1.5px solid #61BD69" : "1px solid #DDE3DE", background: "#fff", color: t === energy ? "#3A9C56" : "#707A75", height: "32px", fontSize: "13px", cursor: "pointer" }}>{t}</button>
+              ))}
+            </div>
+          </div>
+
+          <button onClick={generate} style={{ marginTop: "12px", width: "100%", height: "46px", border: "none", borderRadius: "23px", background: "#57B764", color: "#fff", fontSize: "20px", fontWeight: 700, cursor: "pointer" }}>生成睡眠报告</button>
         </Card>
 
-        {report ? (
-          <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
-            <div style={{ fontSize: "28px", fontWeight: 800, color: "#2f76d8" }}>{report.duration_hours}小时</div>
-            <div style={{ fontSize: "28px", fontWeight: 800, color: "#ce9d2e" }}>{report.score}分</div>
-            <p style={{ fontSize: "12px", color: "#5f6a64" }}>{report.summary}</p>
-          </Card>
-        ) : null}
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "10px", alignItems: "center" }}>
+            <img src={appAssets.mascotDefault} alt="小养" style={{ width: "82px", height: "82px", objectFit: "contain" }} />
+            <div>
+              <div style={{ fontSize: "22px", fontWeight: 700 }}>今日睡眠报告</div>
+              <div style={{ marginTop: "4px", fontSize: "13px", color: "#73807A" }}>根据你的记录，小养为你生成如下评估</div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+            <div style={{ background: "#EEF4FF", borderRadius: "12px", padding: "10px" }}>
+              <div style={{ color: "#6D798A", fontSize: "13px" }}>睡眠时长</div>
+              <div style={{ color: "#4E88E3", fontSize: "42px", fontWeight: 700 }}>7.5<span style={{ fontSize: "18px" }}>小时</span></div>
+            </div>
+            <div style={{ background: "#FFF8E9", borderRadius: "12px", padding: "10px" }}>
+              <div style={{ color: "#7F7566", fontSize: "13px" }}>睡眠评分</div>
+              <div style={{ color: "#53A95D", fontSize: "42px", fontWeight: 700 }}>{score}<span style={{ fontSize: "18px" }}>分</span></div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: "10px", fontSize: "22px", fontWeight: 700, color: "#296F45" }}>小养建议</div>
+          <ul style={{ margin: "6px 0 0", paddingLeft: "20px", color: "#5B6761", fontSize: "14px", lineHeight: 1.8 }}>
+            <li>你的睡眠时长基本达标，继续保持规律作息。</li>
+            <li>夜间醒来 1 次，建议睡前避免摄入咖啡因和大量饮水。</li>
+            <li>入睡时间稍晚，建议尝试提前 15-30 分钟上床。</li>
+          </ul>
+        </Card>
       </div>
     </MobilePage>
   );

@@ -1,50 +1,127 @@
 ﻿import { useEffect, useState } from "react";
 
-import { MobilePage, Card } from "../components/MobilePage";
-import { PageHero } from "../components/designSystem";
+import { appAssets } from "../assets";
+import { Card, MobilePage } from "../components/MobilePage";
 import { api } from "../services/api";
 
+type ReportData = {
+  score: number;
+  status_summary: string;
+  cards: { diet: string; sleep: string; exercise: string; life: string };
+};
+
 export function HealthReportPage() {
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [report, setReport] = useState<any>(null);
+  const [report, setReport] = useState<ReportData>({
+    score: 86,
+    status_summary: "状态良好，继续保持哦！",
+    cards: {
+      diet: "多吃时令蔬果，清淡饮食，少油少盐，养护脾胃。",
+      sleep: "建议23:00前入睡，保证7-8小时睡眠，提升身体修复力。",
+      exercise: "今日推荐轻运动，如快走或拉伸20分钟，促进循环。",
+      life: "多喝温水，注意保暖，保持心情愉悦，避免久坐。",
+    },
+  });
+  const [refreshing, setRefreshing] = useState(false);
+
+  const loadLatest = async () => {
+    const latest = (await api.dailyReportLatest()) as ReportData;
+    if (latest?.score) {
+      setReport({
+        score: latest.score,
+        status_summary: latest.status_summary,
+        cards: latest.cards,
+      });
+    }
+  };
 
   useEffect(() => {
-    (async () => {
-      try {
-        setLoading(true);
-        setError("");
-        const data = await api.dailyReportLatest();
-        setReport(data);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "加载失败");
-      } finally {
-        setLoading(false);
-      }
-    })();
+    loadLatest().catch(() => undefined);
   }, []);
 
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <PageHero title="养生小报童" subtitle="今日个性化养生建议" mascotVariant="newspaper" />
-        <Card style={{ borderRadius: "20px", padding: "12px" }}>
-          <div style={{ fontSize: "30px", color: "#30A45A", fontWeight: 800 }}>{loading ? "--" : `${report?.score ?? 86}分`}</div>
-          <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#5f6864" }}>{error || report?.status_summary || "状态良好，继续保持哦。"}</p>
+        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+          <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>养生小报童</h1>
+          <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>今日个性化养生建议</p>
+          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+        </div>
+
+        <Card style={{ borderRadius: "20px", padding: "14px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", alignItems: "center", gap: "10px" }}>
+            <span style={{ fontSize: "24px" }}>☀️</span>
+            <div>
+              <div style={{ fontSize: "16px", fontWeight: 700 }}>早安，小养为你准备了今日建议</div>
+              <div style={{ marginTop: "4px", fontSize: "13px", color: "#707976" }}>根据你的体质与生活习惯智能生成</div>
+            </div>
+            <button
+              onClick={async () => {
+                setRefreshing(true);
+                try {
+                  await api.dailyReportGenerate({ sleep_hours: 7.0, mood: "稳定", exercise_minutes: 20 });
+                  await loadLatest();
+                } finally {
+                  setRefreshing(false);
+                }
+              }}
+              style={{ border: "none", background: "#EEF8EF", color: "#56AC64", borderRadius: "999px", padding: "6px 10px", fontSize: "12px", cursor: "pointer" }}
+            >
+              {refreshing ? "生成中" : "刷新建议"}
+            </button>
+          </div>
         </Card>
+
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+            <div style={{ borderRight: "1px solid rgba(105,114,109,0.15)", paddingRight: "10px" }}>
+              <div style={{ fontSize: "16px", color: "#39443F" }}>今日状态</div>
+              <div style={{ marginTop: "8px", fontSize: "58px", color: "#32A75B", lineHeight: 1, fontWeight: 800 }}>{report.score}<span style={{ fontSize: "24px" }}>分</span></div>
+              <div style={{ marginTop: "8px", background: "#8FCB8F", borderRadius: "999px", color: "#fff", fontSize: "13px", fontWeight: 600, width: "fit-content", padding: "5px 12px" }}>{report.status_summary}</div>
+            </div>
+            <div>
+              <div style={{ fontSize: "16px", color: "#39443F", fontWeight: 700 }}>状态解析</div>
+              <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6762", lineHeight: 1.65 }}>精力充沛，情绪稳定，适合保持节奏，适度运动有助于提升状态。</p>
+              <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "4px", fontSize: "13px", color: "#2F9452" }}>
+                <div>⚡ 充沛</div><div>🙂 稳定</div><div>🌙 7.0h</div>
+              </div>
+            </div>
+          </div>
+        </Card>
+
         <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
           {[
-            ["饮食建议", report?.cards?.diet],
-            ["睡眠建议", report?.cards?.sleep],
-            ["运动建议", report?.cards?.exercise],
-            ["生活建议", report?.cards?.life],
-          ].map(([title, content]) => (
-            <Card key={title} style={{ borderRadius: "18px", padding: "12px", minHeight: "120px" }}>
-              <div style={{ fontSize: "16px", fontWeight: 700 }}>{title}</div>
-              <p style={{ margin: "6px 0 0", fontSize: "12px", color: "#636d67", lineHeight: 1.5 }}>{(content as string) ?? "暂无建议"}</p>
+            { title: "饮食建议", text: report.cards.diet, img: appAssets.iconSproutCup, bg: "#FFFDF7", arrow: "#F2BD3A" },
+            { title: "睡眠建议", text: report.cards.sleep, img: appAssets.iconMoon, bg: "#F7FBF7", arrow: "#71C46D" },
+            { title: "运动建议", text: report.cards.exercise, img: appAssets.iconSneaker, bg: "#F4F8FF", arrow: "#79AFFF" },
+            { title: "生活建议", text: report.cards.life, img: appAssets.iconPlantCup, bg: "#FFF7FA", arrow: "#F58897" },
+          ].map((item) => (
+            <Card key={item.title} style={{ borderRadius: "18px", background: item.bg, padding: "12px", minHeight: "170px", position: "relative" }}>
+              <div style={{ fontSize: "18px", fontWeight: 700 }}>{item.title}</div>
+              <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#606966", lineHeight: 1.6, maxWidth: "74%" }}>{item.text}</p>
+              <img src={item.img} alt={item.title} style={{ width: "60px", height: "60px", objectFit: "contain", position: "absolute", right: "12px", bottom: "18px" }} />
+              <span style={{ position: "absolute", right: "10px", bottom: "10px", width: "20px", height: "20px", borderRadius: "999px", color: "#fff", display: "grid", placeItems: "center", background: item.arrow, fontSize: "12px" }}>›</span>
             </Card>
           ))}
         </div>
+
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px", background: "linear-gradient(180deg,#F6FCF7,#EFF8F2)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", alignItems: "center", gap: "8px" }}>
+            <span style={{ fontSize: "28px" }}>🍀</span>
+            <div style={{ fontSize: "38px", color: "#2F9D59", fontWeight: 700 }}>今日宜</div>
+          </div>
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
+            {[
+              { text: "清淡饮食", img: appAssets.iconSproutCup },
+              { text: "早睡", img: appAssets.iconMoon },
+              { text: "轻运动", img: appAssets.iconSneaker },
+            ].map((i) => (
+              <div key={i.text} style={{ border: "1px solid rgba(105,114,109,0.14)", borderRadius: "999px", background: "#fff", height: "38px", display: "grid", gridTemplateColumns: "20px 1fr", alignItems: "center", gap: "6px", padding: "0 10px" }}>
+                <img src={i.img} alt={i.text} style={{ width: "18px", height: "18px", objectFit: "contain" }} />
+                <span style={{ fontSize: "14px", color: "#33A458", fontWeight: 700 }}>{i.text}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
     </MobilePage>
   );

@@ -1,65 +1,122 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useState } from "react";
 
-import { MobilePage, Card } from "../components/MobilePage";
-import { PageHero } from "../components/designSystem";
+import { appAssets } from "../assets";
+import { Card, MobilePage } from "../components/MobilePage";
 import { api } from "../services/api";
 
+const scenes = [
+  { id: "forest", title: "森林", desc: "宁静自然，舒缓放松", bg: "linear-gradient(180deg,#DDEEDB,#BFD8BE)" },
+  { id: "beach", title: "海边", desc: "海浪轻拍，放松身心", bg: "linear-gradient(180deg,#BDE4FF,#8FCCEF)" },
+  { id: "night", title: "夜晚星空", desc: "星空静谧，安心入睡", bg: "linear-gradient(180deg,#1C376D,#0F2145)" },
+];
+
+function SceneThumb({ id, bg }: { id: string; bg: string }) {
+  return (
+    <div style={{ height: "104px", background: bg, position: "relative", overflow: "hidden" }}>
+      {id === "forest" && (
+        <>
+          <div style={{ position: "absolute", left: "8px", bottom: "-8px", width: "70px", height: "44px", background: "#B9D7B6", borderRadius: "999px" }} />
+          <div style={{ position: "absolute", left: "10px", bottom: "8px", width: "8px", height: "36px", background: "#6F996C", borderRadius: "8px 8px 0 0" }} />
+          <div style={{ position: "absolute", left: "26px", bottom: "8px", width: "12px", height: "46px", background: "#5E875C", borderRadius: "8px 8px 0 0" }} />
+          <div style={{ position: "absolute", left: "46px", bottom: "8px", width: "9px", height: "30px", background: "#7BA978", borderRadius: "8px 8px 0 0" }} />
+        </>
+      )}
+      {id === "beach" && (
+        <>
+          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "26px", background: "#F8E9CC" }} />
+          <div style={{ position: "absolute", left: "0", right: "0", bottom: "22px", height: "8px", background: "rgba(255,255,255,0.58)" }} />
+          <div style={{ position: "absolute", right: "10px", top: "10px", width: "20px", height: "20px", borderRadius: "999px", border: "2px solid rgba(255,255,255,0.85)" }} />
+        </>
+      )}
+      {id === "night" && (
+        <>
+          <span style={{ position: "absolute", left: "12px", top: "12px", color: "#fff", fontSize: "10px" }}>✦</span>
+          <span style={{ position: "absolute", left: "28px", top: "26px", color: "#fff", fontSize: "9px" }}>✦</span>
+          <div style={{ position: "absolute", right: "14px", top: "14px", width: "14px", height: "14px", borderRadius: "999px", background: "#F2E389" }} />
+          <div style={{ position: "absolute", right: "10px", top: "14px", width: "12px", height: "12px", borderRadius: "999px", background: "#1D3968" }} />
+          <div style={{ position: "absolute", left: "-8px", right: "-8px", bottom: "-10px", height: "44px", background: "#13305E", borderRadius: "999px" }} />
+        </>
+      )}
+    </div>
+  );
+}
+
 export function MeditationPage() {
-  const [scenes, setScenes] = useState<any[]>([]);
   const [scene, setScene] = useState("forest");
   const [minutes, setMinutes] = useState(10);
-  const [status, setStatus] = useState("");
-
-  useEffect(() => {
-    api.meditationScenes()
-      .then((rows) => {
-        const list = rows as any[];
-        setScenes(list);
-        if (list[0]) setScene(list[0].id);
-      })
-      .catch(() => undefined);
-  }, []);
-
-  const start = async () => {
-    await api.meditationStart({ scene, duration_minutes: minutes });
-    setStatus("已开始播放");
-  };
-
-  const end = async () => {
-    await api.meditationEnd({ scene, duration_minutes: minutes });
-    setStatus("已结束播放");
-  };
+  const [playing, setPlaying] = useState(false);
 
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <PageHero title="梦乡导航员" subtitle="放松冥想与助眠" mascotVariant="meditate" />
-        <Card style={{ borderRadius: "20px", padding: "14px" }}>
-          <div style={{ fontWeight: 700 }}>1. 场景选择</div>
-          <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+          <h1 style={{ margin: "8px 0 0", fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>梦乡导航员</h1>
+          <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>放松冥想与助眠</p>
+          <img src={appAssets.mascotDefault} alt="小精灵" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+        </div>
+
+        <Card style={{ borderRadius: "20px", padding: "12px" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 1. 场景选择</div>
+          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
             {scenes.map((s) => (
-              <button key={s.id} onClick={() => setScene(s.id)} style={{ border: scene === s.id ? "1px solid #55b765" : "1px solid #e5ece7", borderRadius: "10px", padding: "8px 12px", background: "#fff" }}>
-                {s.name}
+              <button key={s.id} onClick={() => setScene(s.id)} style={{ borderRadius: "14px", border: s.id === scene ? "2px solid #61BD69" : "1px solid #E6EBE8", background: "#fff", padding: "0", overflow: "hidden", cursor: "pointer", textAlign: "left" }}>
+                <SceneThumb id={s.id} bg={s.bg} />
+                <div style={{ padding: "8px" }}>
+                  <div style={{ fontSize: "16px", fontWeight: 700, color: "#2B3632" }}>{s.title}</div>
+                  <div style={{ marginTop: "2px", fontSize: "13px", color: "#747E79", lineHeight: 1.35 }}>{s.desc}</div>
+                </div>
               </button>
             ))}
           </div>
         </Card>
-        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
-          <div style={{ fontWeight: 700 }}>2. 时长选择</div>
-          <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 2. 时长选择</div>
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "6px" }}>
             {[10, 15, 20].map((m) => (
-              <button key={m} onClick={() => setMinutes(m)} style={{ border: minutes === m ? "1px solid #55b765" : "1px solid #e5ece7", borderRadius: "999px", padding: "8px 12px", background: "#fff" }}>
-                {m}分钟
-              </button>
+              <button key={m} onClick={() => setMinutes(m)} style={{ height: "40px", borderRadius: "999px", border: m === minutes ? "1.5px solid #61BD69" : "1px solid #E1E7E3", background: m === minutes ? "#F2FAF2" : "#fff", color: m === minutes ? "#4AA45C" : "#6E7672", fontSize: "16px", cursor: "pointer" }}>{m}分钟</button>
             ))}
           </div>
-          <div style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
-            <button onClick={start} style={{ flex: 1, height: "42px", border: "none", borderRadius: "21px", background: "#55B765", color: "#fff", fontWeight: 700 }}>开始</button>
-            <button onClick={end} style={{ flex: 1, height: "42px", border: "1px solid #55B765", borderRadius: "21px", background: "#fff", color: "#55B765", fontWeight: 700 }}>结束</button>
+        </Card>
+
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 3. 正在播放</div>
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "86px 1fr auto", gap: "10px", alignItems: "center" }}>
+            <div style={{ width: "82px", height: "62px", borderRadius: "10px", background: "linear-gradient(180deg,#C3DBBF,#89AF85)" }} />
+            <div>
+              <div style={{ fontSize: "18px", fontWeight: 700 }}>晚安舒缓冥想</div>
+              <div style={{ marginTop: "2px", fontSize: "14px", color: "#6B7470" }}>放松身心，迎接美好睡眠</div>
+              <div style={{ marginTop: "6px", display: "grid", gridTemplateColumns: "34px 1fr 34px", alignItems: "center", gap: "6px", color: "#7D8582", fontSize: "12px" }}>
+                <span>04:32</span>
+                <span style={{ height: "6px", borderRadius: "999px", background: "#E5EAE7", position: "relative" }}>
+                  <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "58%", borderRadius: "999px", background: "#63BB69" }} />
+                </span>
+                <span>10:00</span>
+              </div>
+            </div>
+            <button
+              onClick={async () => {
+                if (!playing) {
+                  await api.meditationStart({ scene, duration_minutes: minutes });
+                  setPlaying(true);
+                } else {
+                  await api.meditationEnd({ scene, duration_minutes: minutes });
+                  setPlaying(false);
+                }
+              }}
+              style={{ width: "50px", height: "50px", borderRadius: "999px", border: "none", background: "#5AB867", color: "#fff", fontSize: "20px", cursor: "pointer" }}
+            >
+              {playing ? "Ⅱ" : "▶"}
+            </button>
           </div>
-          {status ? <p style={{ fontSize: "12px", color: "#60706a" }}>{status}</p> : null}
+        </Card>
+
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px", background: "linear-gradient(180deg,#F5FBF7,#EFF8F2)" }}>
+          <div style={{ fontSize: "18px", fontWeight: 700, color: "#2F7F4E" }}>🍀 冥想小贴士</div>
+          <div style={{ marginTop: "8px", fontSize: "14px", lineHeight: 1.8, color: "#5E6763" }}>睡前10分钟的冥想，有助于放松身心，缓解压力，为高质量睡眠做好准备。</div>
         </Card>
       </div>
     </MobilePage>
   );
 }
+

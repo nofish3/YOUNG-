@@ -77,17 +77,17 @@ export function ProfilePage() {
   return (
     <MobilePage activeTab="profile">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "182px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>我的</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>管理你的健康信息与偏好</p>
-          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-10px", width: "152px", height: "152px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "72px 1fr auto", alignItems: "center", gap: "10px" }}>
             <img src={appAssets.mascotAvatar} alt="头像" style={{ width: "66px", height: "66px", borderRadius: "999px" }} />
             <div>
-              <div style={{ fontSize: "18px", fontWeight: 700 }}>{profile.nickname}</div>
+              <div style={{ fontSize: "20px", fontWeight: 700 }}>{profile.nickname}</div>
               <div style={{ marginTop: "6px", fontSize: "14px", color: "#69726D" }}>{profile.goal}</div>
             </div>
             <button onClick={() => setPanel(panel === "profile" ? "none" : "profile")} style={{ border: "none", background: "transparent", color: "#A2A9B0", fontSize: "24px", cursor: "pointer" }}>›</button>
@@ -123,7 +123,7 @@ export function ProfilePage() {
           </div>
         </Card>
 
-        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "6px 12px" }}>
+        <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "8px 12px" }}>
           {menuItems.map((item, idx) => (
             <button
               key={item.key}
@@ -136,7 +136,7 @@ export function ProfilePage() {
               }}
               style={{
                 width: "100%",
-                height: "50px",
+                height: "54px",
                 border: "none",
                 borderBottom: idx === menuItems.length - 1 ? "none" : "1px solid rgba(105,114,109,0.16)",
                 background: "transparent",
