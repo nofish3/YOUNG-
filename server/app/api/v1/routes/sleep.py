@@ -16,6 +16,7 @@ class SleepRecordRequest(BaseModel):
     bedtime: str
     wakeup_time: str
     wake_count: int = 0
+    remark: str | None = None
 
 
 @router.post("/records", response_model=ApiResponse[dict])

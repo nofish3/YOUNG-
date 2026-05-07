@@ -14,9 +14,9 @@ export const api = {
   dailyReportGenerate: (payload: { sleep_hours: number; mood: string; exercise_minutes: number }) =>
     httpPost("/reports/daily-generate", payload),
   dailyReportLatest: () => httpGet("/reports/daily-latest"),
-  sleepRecordCreate: (payload: { date: string; bedtime: string; wakeup_time: string; wake_count: number }) =>
+  sleepRecordCreate: (payload: { date: string; bedtime: string; wakeup_time: string; wake_count: number; remark?: string }) =>
     httpPost("/sleep/records", payload),
-  sleepReportGenerate: (payload: { date: string; bedtime: string; wakeup_time: string; wake_count: number }) =>
+  sleepReportGenerate: (payload: { date: string; bedtime: string; wakeup_time: string; wake_count: number; remark?: string }) =>
     httpPost("/sleep/report-generate", payload),
   habits: () => httpGet("/habits"),
   habitCreate: (payload: { name: string; target: string }) => httpPost("/habits", payload),

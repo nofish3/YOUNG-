@@ -13,12 +13,22 @@ export function SleepPage() {
   const [energy, setEnergy] = useState("一般");
   const [remark, setRemark] = useState("");
   const [score, setScore] = useState(78);
+  const [durationHours, setDurationHours] = useState(7.5);
+  const [summary, setSummary] = useState("你的睡眠时长基本达标，建议继续保持规律作息。");
+  const [tips, setTips] = useState<string[]>([
+    "夜间醒来 1 次，建议睡前避免摄入咖啡因和大量饮水。",
+    "可尝试将入睡时间提前 15-30 分钟。",
+    "起床后尽量接触自然光。",
+  ]);
 
   const generate = async () => {
-    const payload = { date, bedtime, wakeup_time: wakeup, wake_count: Number(wakeCount.replace(/[^\d]/g, "")) || 1 };
+    const payload = { date, bedtime, wakeup_time: wakeup, wake_count: Number(wakeCount.replace(/[^\d]/g, "")) || 1, remark };
     await api.sleepRecordCreate(payload);
-    const res = (await api.sleepReportGenerate(payload)) as { score?: number };
+    const res = (await api.sleepReportGenerate(payload)) as { score?: number; duration_hours?: number; summary?: string; tips?: string[] };
     if (res?.score) setScore(res.score);
+    if (res?.duration_hours) setDurationHours(Number(res.duration_hours));
+    if (res?.summary) setSummary(res.summary);
+    if (res?.tips?.length) setTips(res.tips);
   };
 
   return (
@@ -85,7 +95,7 @@ export function SleepPage() {
           <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
             <div style={{ background: "#EEF4FF", borderRadius: "12px", padding: "10px" }}>
               <div style={{ color: "#6D798A", fontSize: "13px" }}>睡眠时长</div>
-              <div style={{ color: "#4E88E3", fontSize: "42px", fontWeight: 700 }}>7.5<span style={{ fontSize: "18px" }}>小时</span></div>
+              <div style={{ color: "#4E88E3", fontSize: "42px", fontWeight: 700 }}>{durationHours.toFixed(1)}<span style={{ fontSize: "18px" }}>小时</span></div>
             </div>
             <div style={{ background: "#FFF8E9", borderRadius: "12px", padding: "10px" }}>
               <div style={{ color: "#7F7566", fontSize: "13px" }}>睡眠评分</div>
@@ -94,10 +104,11 @@ export function SleepPage() {
           </div>
 
           <div style={{ marginTop: "10px", fontSize: "22px", fontWeight: 700, color: "#296F45" }}>小养建议</div>
+          <div style={{ marginTop: "6px", color: "#5B6761", fontSize: "14px", lineHeight: 1.8 }}>{summary}</div>
           <ul style={{ margin: "6px 0 0", paddingLeft: "20px", color: "#5B6761", fontSize: "14px", lineHeight: 1.8 }}>
-            <li>你的睡眠时长基本达标，继续保持规律作息。</li>
-            <li>夜间醒来 1 次，建议睡前避免摄入咖啡因和大量饮水。</li>
-            <li>入睡时间稍晚，建议尝试提前 15-30 分钟上床。</li>
+            {tips.map((tip, idx) => (
+              <li key={`${tip}-${idx}`}>{tip}</li>
+            ))}
           </ul>
         </Card>
       </div>

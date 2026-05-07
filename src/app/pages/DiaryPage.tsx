@@ -19,9 +19,26 @@ export function DiaryPage() {
   const [selectedTags, setSelectedTags] = useState<string[]>(["感恩"]);
   const [bgName, setBgName] = useState("默认背景");
   const [stickerName, setStickerName] = useState("无贴纸");
+  const [saving, setSaving] = useState(false);
+  const [happiest, setHappiest] = useState("");
+  const [learned, setLearned] = useState("");
+  const [tomorrowGoal, setTomorrowGoal] = useState("");
+  const [insight, setInsight] = useState<string>("");
 
   const save = async () => {
-    await api.journalCreate({ mood, content, tags: selectedTags });
+    setSaving(true);
+    try {
+      await api.journalCreate({ mood, content, tags: selectedTags });
+      const data = (await api.journalInsight({ mood, content, tags: selectedTags })) as {
+        mood_summary?: string;
+        gratitude?: string;
+        next_goal?: string;
+      };
+      const summary = [data.mood_summary, data.gratitude, data.next_goal].filter(Boolean).join(" ");
+      if (summary) setInsight(summary);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -103,13 +120,28 @@ export function DiaryPage() {
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px 14px" }}>
           <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 今日回顾</div>
           <div style={{ marginTop: "10px", display: "grid", gap: "0", color: "#6B7570", fontSize: "14px" }}>
-            <div style={{ padding: "8px 0", borderBottom: "1px dashed rgba(105,114,109,0.2)" }}>☀ 最开心的事：记录今天最开心的一件事...</div>
-            <div style={{ padding: "8px 0", borderBottom: "1px dashed rgba(105,114,109,0.2)" }}>🌱 学到的东西：记录今天学到的新知识...</div>
-            <div style={{ padding: "8px 0" }}>🌙 明天的小目标：写下明天想要完成的一件事...</div>
+            <div style={{ padding: "8px 0", borderBottom: "1px dashed rgba(105,114,109,0.2)", display: "grid", gridTemplateColumns: "106px 1fr", alignItems: "center" }}>
+              <span>☀ 最开心的事：</span>
+              <input value={happiest} onChange={(e) => setHappiest(e.target.value)} placeholder="记录今天最开心的一件事..." style={{ border: "none", outline: "none", background: "transparent", fontSize: "14px", color: "#4E5954" }} />
+            </div>
+            <div style={{ padding: "8px 0", borderBottom: "1px dashed rgba(105,114,109,0.2)", display: "grid", gridTemplateColumns: "106px 1fr", alignItems: "center" }}>
+              <span>🌱 学到的东西：</span>
+              <input value={learned} onChange={(e) => setLearned(e.target.value)} placeholder="记录今天学到的新知识..." style={{ border: "none", outline: "none", background: "transparent", fontSize: "14px", color: "#4E5954" }} />
+            </div>
+            <div style={{ padding: "8px 0", display: "grid", gridTemplateColumns: "106px 1fr", alignItems: "center" }}>
+              <span>🌙 明天的小目标：</span>
+              <input value={tomorrowGoal} onChange={(e) => setTomorrowGoal(e.target.value)} placeholder="写下明天想完成的一件事..." style={{ border: "none", outline: "none", background: "transparent", fontSize: "14px", color: "#4E5954" }} />
+            </div>
           </div>
         </Card>
 
-        <button onClick={save} style={{ marginTop: "12px", width: "100%", height: "50px", border: "none", borderRadius: "25px", background: "#57B764", color: "#fff", fontSize: "22px", fontWeight: 700, cursor: "pointer" }}>保存日记</button>
+        {insight && (
+          <Card style={{ marginTop: "10px", borderRadius: "16px", padding: "10px 12px", background: "#F5FBF6" }}>
+            <div style={{ fontSize: "13px", color: "#44895C", lineHeight: 1.7 }}>小养洞察：{insight}</div>
+          </Card>
+        )}
+
+        <button onClick={save} style={{ marginTop: "12px", width: "100%", height: "50px", border: "none", borderRadius: "25px", background: "#57B764", color: "#fff", fontSize: "22px", fontWeight: 700, cursor: "pointer" }}>{saving ? "保存中..." : "保存日记"}</button>
       </div>
     </MobilePage>
   );
