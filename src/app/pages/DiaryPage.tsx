@@ -20,13 +20,19 @@ export function DiaryPage() {
   const [bgName, setBgName] = useState("默认背景");
   const [stickerName, setStickerName] = useState("无贴纸");
   const [saving, setSaving] = useState(false);
+  const [tip, setTip] = useState("");
   const [happiest, setHappiest] = useState("");
   const [learned, setLearned] = useState("");
   const [tomorrowGoal, setTomorrowGoal] = useState("");
   const [insight, setInsight] = useState<string>("");
 
   const save = async () => {
+    if (!content.trim()) {
+      setTip("先写一点今天的感受再保存吧");
+      return;
+    }
     setSaving(true);
+    setTip("");
     try {
       await api.journalCreate({ mood, content, tags: selectedTags });
       const data = (await api.journalInsight({ mood, content, tags: selectedTags })) as {
@@ -36,6 +42,9 @@ export function DiaryPage() {
       };
       const summary = [data.mood_summary, data.gratitude, data.next_goal].filter(Boolean).join(" ");
       if (summary) setInsight(summary);
+      setTip("日记已保存");
+    } catch {
+      setTip("保存失败，请稍后重试");
     } finally {
       setSaving(false);
     }
@@ -142,6 +151,7 @@ export function DiaryPage() {
         )}
 
         <button onClick={save} style={{ marginTop: "12px", width: "100%", height: "50px", border: "none", borderRadius: "25px", background: "#57B764", color: "#fff", fontSize: "22px", fontWeight: 700, cursor: "pointer" }}>{saving ? "保存中..." : "保存日记"}</button>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: tip.includes("失败") ? "#D66E6E" : "#5E8F69" }}>{tip}</div>}
       </div>
     </MobilePage>
   );

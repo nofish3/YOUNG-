@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 import time
 import uuid
 
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="YOUNG生派 API",
     version="0.1.0",
-    description="YOUNG生派后端服务（FastAPI + 国产模型网关）",
+    description="YOUNG生派后端服务，FastAPI + 国产模型网关",
 )
 
 app.add_middleware(

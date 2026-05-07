@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+﻿from fastapi import APIRouter
 
 from app.api.v1.routes import auth, dashboard, habit, health_report, journal, medical, meditation, profile, sleep
 

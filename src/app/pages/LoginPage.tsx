@@ -68,7 +68,26 @@ export function LoginPage() {
 
         <button onClick={() => setAgree((v) => !v)} style={{ marginTop: "12px", border: "none", background: "transparent", color: "#6A7470", fontSize: "12px", display: "flex", alignItems: "center", gap: "8px", marginInline: "auto", cursor: "pointer" }}>
           <span style={{ width: "16px", height: "16px", borderRadius: "999px", border: "1px solid #B4BDB8", background: agree ? "#57B764" : "#fff", color: "#fff", fontSize: "10px", display: "grid", placeItems: "center" }}>{agree ? "✓" : ""}</span>
-          我已阅读并同意《用户协议》和《隐私政策》
+          我已阅读并同意
+          <span
+            onClick={(e) => {
+              e.stopPropagation();
+              setTip("《用户协议》将在测试环境接入完整文本");
+            }}
+            style={{ color: "#4CA261", textDecoration: "underline" }}
+          >
+            《用户协议》
+          </span>
+          和
+          <span
+            onClick={(e) => {
+              e.stopPropagation();
+              setTip("《隐私政策》将在测试环境接入完整文本");
+            }}
+            style={{ color: "#4CA261", textDecoration: "underline" }}
+          >
+            《隐私政策》
+          </span>
         </button>
         {tip && <div style={{ marginTop: "8px", textAlign: "center", color: "#D66E6E", fontSize: "12px" }}>{tip}</div>}
       </div>

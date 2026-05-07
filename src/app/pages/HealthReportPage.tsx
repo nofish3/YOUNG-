@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
 import { appAssets } from "../assets";
 import { Card, MobilePage } from "../components/MobilePage";
@@ -11,6 +12,7 @@ type ReportData = {
 };
 
 export function HealthReportPage() {
+  const navigate = useNavigate();
   const [report, setReport] = useState<ReportData>({
     score: 86,
     status_summary: "状态良好，继续保持哦！",
@@ -103,12 +105,13 @@ export function HealthReportPage() {
 
         <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
           {[
-            { title: "饮食建议", text: report.cards.diet, img: appAssets.iconSproutCup, bg: "#FFFDF7", arrow: "#F2BD3A" },
-            { title: "睡眠建议", text: report.cards.sleep, img: appAssets.iconMoon, bg: "#F7FBF7", arrow: "#71C46D" },
-            { title: "运动建议", text: report.cards.exercise, img: appAssets.iconSneaker, bg: "#F4F8FF", arrow: "#79AFFF" },
-            { title: "生活建议", text: report.cards.life, img: appAssets.iconPlantCup, bg: "#FFF7FA", arrow: "#F58897" },
+            { title: "饮食建议", text: report.cards.diet, img: appAssets.iconSproutCup, bg: "#FFFDF7", arrow: "#F2BD3A", route: "/medical" },
+            { title: "睡眠建议", text: report.cards.sleep, img: appAssets.iconMoon, bg: "#F7FBF7", arrow: "#71C46D", route: "/sleep" },
+            { title: "运动建议", text: report.cards.exercise, img: appAssets.iconSneaker, bg: "#F4F8FF", arrow: "#79AFFF", route: "/habit" },
+            { title: "生活建议", text: report.cards.life, img: appAssets.iconPlantCup, bg: "#FFF7FA", arrow: "#F58897", route: "/home" },
           ].map((item) => (
             <Card key={item.title} style={{ borderRadius: "18px", background: item.bg, padding: "12px", minHeight: "170px", position: "relative" }}>
+              <button onClick={() => navigate(item.route)} aria-label={item.title} style={{ position: "absolute", inset: 0, border: "none", background: "transparent", cursor: "pointer" }} />
               <div style={{ fontSize: "18px", fontWeight: 700 }}>{item.title}</div>
               <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#606966", lineHeight: 1.6, maxWidth: "74%" }}>{item.text}</p>
               <img src={item.img} alt={item.title} style={{ width: "60px", height: "60px", objectFit: "contain", position: "absolute", right: "12px", bottom: "18px" }} />
@@ -124,14 +127,18 @@ export function HealthReportPage() {
           </div>
           <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
             {[
-              { text: "清淡饮食", img: appAssets.iconSproutCup },
-              { text: "早睡", img: appAssets.iconMoon },
-              { text: "轻运动", img: appAssets.iconSneaker },
+              { text: "清淡饮食", img: appAssets.iconSproutCup, route: "/medical" },
+              { text: "早睡", img: appAssets.iconMoon, route: "/sleep" },
+              { text: "轻运动", img: appAssets.iconSneaker, route: "/habit" },
             ].map((i) => (
-              <div key={i.text} style={{ border: "1px solid rgba(105,114,109,0.14)", borderRadius: "999px", background: "#fff", height: "38px", display: "grid", gridTemplateColumns: "20px 1fr", alignItems: "center", gap: "6px", padding: "0 10px" }}>
+              <button
+                key={i.text}
+                onClick={() => navigate(i.route)}
+                style={{ border: "1px solid rgba(105,114,109,0.14)", borderRadius: "999px", background: "#fff", height: "38px", display: "grid", gridTemplateColumns: "20px 1fr", alignItems: "center", gap: "6px", padding: "0 10px", cursor: "pointer", width: "100%", textAlign: "left" }}
+              >
                 <img src={i.img} alt={i.text} style={{ width: "18px", height: "18px", objectFit: "contain" }} />
                 <span style={{ fontSize: "14px", color: "#33A458", fontWeight: 700 }}>{i.text}</span>
-              </div>
+              </button>
             ))}
           </div>
         </Card>

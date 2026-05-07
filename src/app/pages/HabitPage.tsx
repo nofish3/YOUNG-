@@ -179,7 +179,12 @@ export function HabitPage() {
         {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-          <Card style={{ borderRadius: "18px", padding: "12px", background: "#FFFDF7" }}>
+          <Card style={{ borderRadius: "18px", padding: "12px", background: "#FFFDF7", position: "relative" }}>
+            <button
+              onClick={() => setTip(`已连续打卡 ${streakDays} 天，继续保持！`)}
+              style={{ position: "absolute", inset: 0, border: "none", background: "transparent", cursor: "pointer" }}
+              aria-label="连续打卡详情"
+            />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 66px", gap: "4px", alignItems: "center" }}>
               <div>
                 <div style={{ fontSize: "14px", color: "#2E3432", display: "flex", alignItems: "center", gap: "3px" }}>连续打卡 <span style={{ fontSize: "15px" }}>🔥</span></div>
@@ -192,7 +197,12 @@ export function HabitPage() {
             </div>
             <div style={{ marginTop: "3px", fontSize: "13px", color: "#747D78" }}>继续加油，养成习惯！</div>
           </Card>
-          <Card style={{ borderRadius: "18px", padding: "12px", background: "#F6F9FF" }}>
+          <Card style={{ borderRadius: "18px", padding: "12px", background: "#F6F9FF", position: "relative" }}>
+            <button
+              onClick={() => setTip(`本周获得 ${weeklyBadges} 枚勋章，继续加油！`)}
+              style={{ position: "absolute", inset: 0, border: "none", background: "transparent", cursor: "pointer" }}
+              aria-label="本周勋章详情"
+            />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 66px", gap: "4px", alignItems: "center" }}>
               <div>
                 <div style={{ fontSize: "14px", color: "#2E3432", display: "flex", alignItems: "center", gap: "3px" }}>本周勋章 <span style={{ fontSize: "15px" }}>🏅</span></div>

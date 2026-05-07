@@ -22,6 +22,7 @@ export function ProfilePage() {
   const [habitStats, setHabitStats] = useState<{ streak_days?: number; total_checkins?: number; week_badges?: number; weekly_badges?: number }>({});
   const [saving, setSaving] = useState(false);
   const [notifyEnabled, setNotifyEnabled] = useState(localStorage.getItem("young_notify") !== "0");
+  const [tip, setTip] = useState("");
 
   useEffect(() => {
     Promise.all([api.profile(), api.weeklyTrend()])
@@ -100,26 +101,26 @@ export function ProfilePage() {
             <button onClick={() => setPanel(panel === "trend" ? "none" : "trend")} style={{ border: "none", background: "transparent", color: "#99A2AA", fontSize: "14px", cursor: "pointer" }}>查看详情 ›</button>
           </div>
           <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", textAlign: "center", gap: "8px" }}>
-            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+            <button onClick={() => navigate("/sleep")} style={{ border: "none", background: "transparent", borderRight: "1px solid rgba(105,114,109,0.16)", cursor: "pointer", padding: 0 }}>
               <img src={appAssets.iconMoon} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
               <div style={{ marginTop: "4px", fontSize: "15px" }}>睡眠</div>
               <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.sleep_hours.toFixed(1)}<span style={{ fontSize: "16px" }}>h</span></div>
-            </div>
-            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+            </button>
+            <button onClick={() => navigate("/health-report")} style={{ border: "none", background: "transparent", borderRight: "1px solid rgba(105,114,109,0.16)", cursor: "pointer", padding: 0 }}>
               <img src={appAssets.iconSproutCup} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
               <div style={{ marginTop: "4px", fontSize: "15px" }}>饮食</div>
               <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.diet}</div>
-            </div>
-            <div style={{ borderRight: "1px solid rgba(105,114,109,0.16)" }}>
+            </button>
+            <button onClick={() => navigate("/habit")} style={{ border: "none", background: "transparent", borderRight: "1px solid rgba(105,114,109,0.16)", cursor: "pointer", padding: 0 }}>
               <img src={appAssets.iconSneaker} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
               <div style={{ marginTop: "4px", fontSize: "15px" }}>运动</div>
               <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.exercise_times}<span style={{ fontSize: "16px" }}>次</span></div>
-            </div>
-            <div>
+            </button>
+            <button onClick={() => navigate("/diary")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0 }}>
               <img src={appAssets.iconSmile} style={{ width: "36px", height: "36px", objectFit: "contain", marginLeft: "6px" }} />
               <div style={{ marginTop: "4px", fontSize: "15px" }}>情绪</div>
               <div style={{ fontSize: "16px", lineHeight: 1.2, color: "#3FA75A", fontWeight: 700 }}>{trend.mood}</div>
-            </div>
+            </button>
           </div>
         </Card>
 
@@ -169,10 +170,14 @@ export function ProfilePage() {
             <button
               onClick={async () => {
                 setSaving(true);
+                setTip("");
                 try {
                   const updated = (await api.profileUpdate({ nickname: nicknameInput, goal: goalInput })) as any;
                   setProfile({ nickname: updated.nickname ?? nicknameInput, goal: updated.goal ?? goalInput });
                   setPanel("none");
+                  setTip("资料已更新");
+                } catch {
+                  setTip("保存失败，请稍后重试");
                 } finally {
                   setSaving(false);
                 }
@@ -216,10 +221,13 @@ export function ProfilePage() {
               onClick={async () => {
                 const next = !notifyEnabled;
                 setNotifyEnabled(next);
+                setTip("");
                 try {
                   await api.settingsUpdate({ notify_enabled: next });
+                  setTip(next ? "提醒已开启" : "提醒已关闭");
                 } catch {
                   setNotifyEnabled(!next);
+                  setTip("设置更新失败，请稍后重试");
                 }
               }}
               style={{ width: "100%", border: "1px solid #E4EAE5", borderRadius: "10px", background: "#fff", height: "40px", cursor: "pointer", fontSize: "14px", color: "#4B5551" }}
@@ -240,6 +248,7 @@ export function ProfilePage() {
             退出登录
           </button>
         </Card>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: tip.includes("失败") ? "#D66E6E" : "#5E8F69" }}>{tip}</div>}
       </div>
     </MobilePage>
   );

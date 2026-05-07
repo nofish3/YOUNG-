@@ -99,14 +99,27 @@ export function MedicalPage() {
               <span style={{ color: "#4AA75D" }}>📗</span>
               相关科普
             </div>
-            <span style={{ color: "#9BA3AB", fontSize: "14px" }}>更多 ›</span>
+            <button
+              onClick={() => setTip("更多科普内容将于下一版开放")}
+              style={{ color: "#9BA3AB", fontSize: "14px", border: "none", background: "transparent", cursor: "pointer" }}
+            >
+              更多 ›
+            </button>
           </div>
           <div style={{ marginTop: "10px", display: "grid", gap: "10px" }}>
             {[
               { title: "为什么春困更容易发生？", desc: "了解春季困倦的科学原因与改善方法", img: appAssets.iconMoon },
               { title: "提神醒脑的5个小习惯", desc: "日常简单易行，帮你告别疲惫", img: appAssets.iconSneaker },
             ].map((item) => (
-              <div key={item.title} style={{ display: "grid", gridTemplateColumns: "66px 1fr auto", gap: "10px", alignItems: "center", borderTop: "1px solid rgba(105,114,109,0.12)", paddingTop: "10px" }}>
+              <button
+                key={item.title}
+                onClick={() => {
+                  setQuestion(item.title);
+                  setTip("已填入问题，点击上方“搜索”可继续问答");
+                }}
+                style={{ width: "100%", border: "none", background: "transparent", padding: 0, cursor: "pointer", textAlign: "left" }}
+              >
+                <div style={{ display: "grid", gridTemplateColumns: "66px 1fr auto", gap: "10px", alignItems: "center", borderTop: "1px solid rgba(105,114,109,0.12)", paddingTop: "10px" }}>
                 <div style={{ width: "62px", height: "46px", borderRadius: "10px", background: "#EDF2FF", display: "grid", placeItems: "center" }}>
                   <img src={item.img} alt={item.title} style={{ width: "38px", height: "38px", objectFit: "contain" }} />
                 </div>
@@ -115,7 +128,8 @@ export function MedicalPage() {
                   <div style={{ marginTop: "4px", fontSize: "12px", color: "#6A7470" }}>{item.desc}</div>
                 </div>
                 <span style={{ color: "#A6AFB4", fontSize: "18px" }}>›</span>
-              </div>
+                </div>
+              </button>
             ))}
           </div>
         </Card>

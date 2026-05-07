@@ -46,6 +46,8 @@ export function MeditationPage() {
   const [scene, setScene] = useState("forest");
   const [minutes, setMinutes] = useState(10);
   const [playing, setPlaying] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [tip, setTip] = useState("");
 
   return (
     <MobilePage activeTab="home">
@@ -114,20 +116,33 @@ export function MeditationPage() {
             </div>
             <button
               onClick={async () => {
-                if (!playing) {
-                  await api.meditationStart({ scene, duration_minutes: minutes });
-                  setPlaying(true);
-                } else {
-                  await api.meditationEnd({ scene, duration_minutes: minutes });
-                  setPlaying(false);
+                if (loading) return;
+                setTip("");
+                setLoading(true);
+                try {
+                  if (!playing) {
+                    await api.meditationStart({ scene, duration_minutes: minutes });
+                    setPlaying(true);
+                    setTip("冥想已开始");
+                  } else {
+                    await api.meditationEnd({ scene, duration_minutes: minutes });
+                    setPlaying(false);
+                    setTip("冥想已结束");
+                  }
+                } catch {
+                  setTip("操作失败，请稍后重试");
+                } finally {
+                  setLoading(false);
                 }
               }}
-              style={{ width: "56px", height: "56px", borderRadius: "999px", border: "none", background: "#5AB867", color: "#fff", fontSize: "22px", cursor: "pointer" }}
+              disabled={loading}
+              style={{ width: "56px", height: "56px", borderRadius: "999px", border: "none", background: "#5AB867", color: "#fff", fontSize: "22px", cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.75 : 1 }}
             >
-              {playing ? "Ⅱ" : "▶"}
+              {loading ? "…" : playing ? "Ⅱ" : "▶"}
             </button>
           </div>
         </Card>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px", background: "linear-gradient(180deg,#F5FBF7,#EFF8F2)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 72px", gap: "8px", alignItems: "center" }}>

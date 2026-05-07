@@ -37,8 +37,19 @@ async def create_habit(
 async def checkin(
     habit_id: int,
     db: Session = Depends(get_db_session),
+    user_id: int = Depends(get_current_user_id),
 ) -> ApiResponse[dict]:
+    _ = user_id
     data = await habit_service.checkin(db=db, habit_id=habit_id)
+    return ApiResponse.success(data=data)
+
+
+@router.post("/checkin-all", response_model=ApiResponse[dict])
+async def checkin_all(
+    db: Session = Depends(get_db_session),
+    user_id: int = Depends(get_current_user_id),
+) -> ApiResponse[dict]:
+    data = await habit_service.checkin_all(db=db, user_id=user_id)
     return ApiResponse.success(data=data)
 
 

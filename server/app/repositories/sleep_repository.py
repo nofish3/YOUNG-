@@ -6,9 +6,12 @@ from app.repositories.core import Repository
 
 class SleepRepository(Repository):
     def create(self, user_id: int, payload: dict) -> SleepRecord:
-        if isinstance(payload.get("date"), str):
-            payload["date"] = date.fromisoformat(payload["date"])
-        record = SleepRecord(user_id=user_id, **payload)
+        clean_payload = dict(payload)
+        if isinstance(clean_payload.get("date"), str):
+            clean_payload["date"] = date.fromisoformat(clean_payload["date"])
+        # SleepRecord table does not store free-text remark yet.
+        clean_payload.pop("remark", None)
+        record = SleepRecord(user_id=user_id, **clean_payload)
         self.db.add(record)
         self.db.commit()
         self.db.refresh(record)

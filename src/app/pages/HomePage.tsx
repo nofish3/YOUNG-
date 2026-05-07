@@ -17,9 +17,9 @@ export function HomePage() {
   const navigate = useNavigate();
   const todayRecs = useMemo(
     () => [
-      { label: "清淡饮食", img: appAssets.iconSproutCup },
-      { label: "早睡", img: appAssets.iconMoon },
-      { label: "轻运动", img: appAssets.iconSneaker },
+      { label: "清淡饮食", img: appAssets.iconSproutCup, route: "/health-report" },
+      { label: "早睡", img: appAssets.iconMoon, route: "/sleep" },
+      { label: "轻运动", img: appAssets.iconSneaker, route: "/habit" },
     ],
     []
   );
@@ -57,10 +57,14 @@ export function HomePage() {
           </div>
           <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
             {todayRecs.map((item) => (
-              <div key={item.label} style={{ minHeight: "56px", borderRadius: "14px", border: "1px solid rgba(105,114,109,0.16)", background: "#FFFFFF", display: "grid", gridTemplateColumns: "22px 1fr", alignItems: "center", padding: "8px 10px", gap: "8px" }}>
+              <button
+                key={item.label}
+                onClick={() => navigate(item.route)}
+                style={{ minHeight: "56px", borderRadius: "14px", border: "1px solid rgba(105,114,109,0.16)", background: "#FFFFFF", display: "grid", gridTemplateColumns: "22px 1fr", alignItems: "center", padding: "8px 10px", gap: "8px", cursor: "pointer", width: "100%", textAlign: "left" }}
+              >
                 <img src={item.img} alt={item.label} style={{ width: "22px", height: "22px", objectFit: "contain" }} />
                 <div style={{ color: "#47A85D", fontSize: "15px", fontWeight: 700 }}>{item.label}</div>
-              </div>
+              </button>
             ))}
           </div>
         </Card>

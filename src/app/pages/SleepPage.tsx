@@ -21,10 +21,13 @@ export function SleepPage() {
     "起床后尽量接触自然光。",
   ]);
   const [tip, setTip] = useState("");
+  const [generating, setGenerating] = useState(false);
 
   const generate = async () => {
     const payload = { date, bedtime, wakeup_time: wakeup, wake_count: Number(wakeCount.replace(/[^\d]/g, "")) || 1, remark };
+    if (generating) return;
     setTip("");
+    setGenerating(true);
     try {
       await api.sleepRecordCreate(payload);
       const res = (await api.sleepReportGenerate(payload)) as { score?: number; duration_hours?: number; summary?: string; tips?: string[] };
@@ -35,6 +38,8 @@ export function SleepPage() {
       setTip("睡眠报告已更新");
     } catch {
       setTip("报告生成失败，请稍后重试");
+    } finally {
+      setGenerating(false);
     }
   };
 
@@ -87,7 +92,7 @@ export function SleepPage() {
             <input value={remark} onChange={(e) => setRemark(e.target.value)} placeholder="如：喝了咖啡 / 压力大等" style={{ height: "36px", borderRadius: "10px", border: "1px solid #EEF1EE", background: "#F8FAF8", padding: "0 10px", fontSize: "14px", color: "#5E6763" }} />
           </div>
 
-          <button onClick={generate} style={{ marginTop: "12px", width: "100%", height: "46px", border: "none", borderRadius: "23px", background: "#57B764", color: "#fff", fontSize: "20px", fontWeight: 700, cursor: "pointer" }}>生成睡眠报告</button>
+          <button disabled={generating} onClick={generate} style={{ marginTop: "12px", width: "100%", height: "46px", border: "none", borderRadius: "23px", background: "#57B764", color: "#fff", fontSize: "20px", fontWeight: 700, cursor: generating ? "not-allowed" : "pointer", opacity: generating ? 0.8 : 1 }}>{generating ? "生成中..." : "生成睡眠报告"}</button>
         </Card>
         {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 

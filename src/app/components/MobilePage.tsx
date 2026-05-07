@@ -28,7 +28,7 @@ export function MobilePage({ children, activeTab = 'home', withTabBar = true }: 
       <div style={{ position: 'absolute', right: '-34px', bottom: '96px', width: '220px', height: '220px', background: 'radial-gradient(circle, rgba(255,255,255,0.46), rgba(255,255,255,0))' }} />
 
       <StatusBar />
-      <div style={{ position: 'relative', zIndex: 2, height: 'calc(100% - 62px)', overflowY: 'auto', paddingBottom: withTabBar ? '142px' : '24px', overscrollBehavior: 'contain' }}>
+      <div style={{ position: 'relative', zIndex: 2, height: 'calc(100% - 62px)', overflowY: 'auto', paddingBottom: withTabBar ? '146px' : '24px', overscrollBehavior: 'contain' }}>
         {children}
       </div>
       {withTabBar && <TabBar active={activeTab} />}
@@ -50,8 +50,8 @@ export function Card({ children, style = {} }: { children: ReactNode; style?: CS
     <div
       style={{
         background: 'rgba(255,255,255,0.96)',
-        borderRadius: '26px',
-        boxShadow: '0 10px 30px rgba(53,91,78,0.08)',
+        borderRadius: '22px',
+        boxShadow: '0 8px 22px rgba(53,91,78,0.08)',
         ...style,
       }}
     >
