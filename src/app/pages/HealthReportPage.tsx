@@ -22,15 +22,20 @@ export function HealthReportPage() {
     },
   });
   const [refreshing, setRefreshing] = useState(false);
+  const [tip, setTip] = useState("");
 
   const loadLatest = async () => {
-    const latest = (await api.dailyReportLatest()) as ReportData;
-    if (latest?.score) {
-      setReport({
-        score: latest.score,
-        status_summary: latest.status_summary,
-        cards: latest.cards,
-      });
+    try {
+      const latest = (await api.dailyReportLatest()) as ReportData;
+      if (latest?.score) {
+        setReport({
+          score: latest.score,
+          status_summary: latest.status_summary,
+          cards: latest.cards,
+        });
+      }
+    } catch {
+      setTip("报告加载失败，已显示默认建议");
     }
   };
 
@@ -57,9 +62,13 @@ export function HealthReportPage() {
             <button
               onClick={async () => {
                 setRefreshing(true);
+                setTip("");
                 try {
                   await api.dailyReportGenerate({ sleep_hours: 7.0, mood: "稳定", exercise_minutes: 20 });
                   await loadLatest();
+                  setTip("建议已刷新");
+                } catch {
+                  setTip("刷新失败，请稍后再试");
                 } finally {
                   setRefreshing(false);
                 }
@@ -70,6 +79,7 @@ export function HealthReportPage() {
             </button>
           </div>
         </Card>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>

@@ -17,16 +17,21 @@ export function MedicalPage() {
   const [analysis, setAnalysis] = useState("经常犯困可能与睡眠不足、作息不规律、营养缺乏或压力过大有关，建议先从生活习惯入手调整。");
   const [suggestions, setSuggestions] = useState("保持规律作息，保证7-8小时睡眠；适当午休不超过30分钟；多晒太阳，适量运动，均衡饮食。");
   const [myQuestion, setMyQuestion] = useState("最近总是犯困怎么办？");
+  const [tip, setTip] = useState("");
 
   const onSearch = async () => {
     const raw = question.trim();
     if (!raw) return;
     setLoading(true);
+    setTip("");
     try {
       const res = (await api.medicalQa(raw)) as { analysis?: string; suggestions?: string[] };
       setMyQuestion(raw);
       if (res.analysis) setAnalysis(res.analysis);
       if (res.suggestions?.length) setSuggestions(res.suggestions.join("；"));
+      setTip("已为你更新解答");
+    } catch {
+      setTip("问答服务暂时不可用，请稍后重试");
     } finally {
       setLoading(false);
     }
@@ -86,6 +91,7 @@ export function MedicalPage() {
           </div>
           <div style={{ marginTop: "10px", fontSize: "12px", color: "#A3AAA4" }}>此回答仅供参考，不能替代专业医疗建议，如症状持续请及时就医。</div>
         </Card>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

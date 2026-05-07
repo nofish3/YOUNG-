@@ -34,6 +34,7 @@ export function HabitPage() {
   const [habitIds, setHabitIds] = useState<number[]>([]);
   const [oneKeyLoading, setOneKeyLoading] = useState(false);
   const [stats, setStats] = useState<{ streak_days?: number; weekly_badges?: number }>({});
+  const [tip, setTip] = useState("");
 
   const refresh = async () => {
     try {
@@ -46,7 +47,7 @@ export function HabitPage() {
       if (sleep?.progress) setSleepDone(Number(sleep.progress.split("/")[0]) || 5);
       setStats((s as any) ?? {});
     } catch {
-      // keep fallback UI values
+      setTip("习惯数据加载失败，当前展示默认数据");
     }
   };
 
@@ -91,8 +92,13 @@ export function HabitPage() {
             </div>
             <button
               onClick={async () => {
-                if (habitIds[0]) await api.habitCheckin(habitIds[0]);
-                setWaterDone((v) => Math.min(8, v + 1));
+                try {
+                  if (habitIds[0]) await api.habitCheckin(habitIds[0]);
+                  setWaterDone((v) => Math.min(8, v + 1));
+                  setTip("已完成今日饮水打卡");
+                } catch {
+                  setTip("打卡失败，请稍后重试");
+                }
               }}
               style={{ border: "none", borderRadius: "999px", background: "#EAF7EC", color: "#53A862", padding: "7px 12px", fontWeight: 700, cursor: "pointer", fontSize: "14px" }}
             >
@@ -111,8 +117,13 @@ export function HabitPage() {
             </div>
             <button
               onClick={async () => {
-                if (habitIds[1]) await api.habitCheckin(habitIds[1]);
-                setSleepDone((v) => Math.min(7, v + 1));
+                try {
+                  if (habitIds[1]) await api.habitCheckin(habitIds[1]);
+                  setSleepDone((v) => Math.min(7, v + 1));
+                  setTip("已完成今日睡眠打卡");
+                } catch {
+                  setTip("打卡失败，请稍后重试");
+                }
               }}
               style={{ border: "none", borderRadius: "999px", background: "#EAF7EC", color: "#53A862", padding: "7px 12px", fontWeight: 700, cursor: "pointer", fontSize: "14px" }}
             >
@@ -126,8 +137,13 @@ export function HabitPage() {
             onClick={async () => {
               const name = window.prompt("请输入新习惯名称", "晚饭后散步20分钟")?.trim();
               if (!name) return;
-              await api.habitCreate({ name, target: "每日1次" });
-              await refresh();
+              try {
+                await api.habitCreate({ name, target: "每日1次" });
+                await refresh();
+                setTip("新习惯已添加");
+              } catch {
+                setTip("新增习惯失败，请稍后再试");
+              }
             }}
             style={{ width: "100%", border: "none", background: "transparent", padding: 0, cursor: "pointer" }}
           >
@@ -149,6 +165,9 @@ export function HabitPage() {
               setWaterDone((v) => Math.min(8, v + 1));
               setSleepDone((v) => Math.min(7, v + 1));
               await refresh();
+              setTip("今日一键打卡完成");
+            } catch {
+              setTip("一键打卡失败，请稍后重试");
             } finally {
               setOneKeyLoading(false);
             }
@@ -157,6 +176,7 @@ export function HabitPage() {
         >
           {oneKeyLoading ? "打卡中..." : "✓ 今日一键打卡"}
         </button>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
           <Card style={{ borderRadius: "18px", padding: "12px", background: "#FFFDF7" }}>

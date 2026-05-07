@@ -20,15 +20,22 @@ export function SleepPage() {
     "可尝试将入睡时间提前 15-30 分钟。",
     "起床后尽量接触自然光。",
   ]);
+  const [tip, setTip] = useState("");
 
   const generate = async () => {
     const payload = { date, bedtime, wakeup_time: wakeup, wake_count: Number(wakeCount.replace(/[^\d]/g, "")) || 1, remark };
-    await api.sleepRecordCreate(payload);
-    const res = (await api.sleepReportGenerate(payload)) as { score?: number; duration_hours?: number; summary?: string; tips?: string[] };
-    if (res?.score) setScore(res.score);
-    if (res?.duration_hours) setDurationHours(Number(res.duration_hours));
-    if (res?.summary) setSummary(res.summary);
-    if (res?.tips?.length) setTips(res.tips);
+    setTip("");
+    try {
+      await api.sleepRecordCreate(payload);
+      const res = (await api.sleepReportGenerate(payload)) as { score?: number; duration_hours?: number; summary?: string; tips?: string[] };
+      if (res?.score) setScore(res.score);
+      if (res?.duration_hours) setDurationHours(Number(res.duration_hours));
+      if (res?.summary) setSummary(res.summary);
+      if (res?.tips?.length) setTips(res.tips);
+      setTip("睡眠报告已更新");
+    } catch {
+      setTip("报告生成失败，请稍后重试");
+    }
   };
 
   return (
@@ -82,6 +89,7 @@ export function SleepPage() {
 
           <button onClick={generate} style={{ marginTop: "12px", width: "100%", height: "46px", border: "none", borderRadius: "23px", background: "#57B764", color: "#fff", fontSize: "20px", fontWeight: 700, cursor: "pointer" }}>生成睡眠报告</button>
         </Card>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", fontSize: "12px", color: "#5E8F69" }}>{tip}</div>}
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "10px", alignItems: "center" }}>

@@ -9,13 +9,20 @@ export function LoginPage() {
   const navigate = useNavigate();
   const [agree, setAgree] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [tip, setTip] = useState("");
 
   const login = async (nickname: string) => {
-    if (!agree) return;
+    if (!agree) {
+      setTip("请先勾选用户协议和隐私政策");
+      return;
+    }
     setLoading(true);
+    setTip("");
     try {
       await api.login(nickname);
       navigate("/home");
+    } catch {
+      setTip("登录失败，请稍后重试");
     } finally {
       setLoading(false);
     }
@@ -63,6 +70,7 @@ export function LoginPage() {
           <span style={{ width: "16px", height: "16px", borderRadius: "999px", border: "1px solid #B4BDB8", background: agree ? "#57B764" : "#fff", color: "#fff", fontSize: "10px", display: "grid", placeItems: "center" }}>{agree ? "✓" : ""}</span>
           我已阅读并同意《用户协议》和《隐私政策》
         </button>
+        {tip && <div style={{ marginTop: "8px", textAlign: "center", color: "#D66E6E", fontSize: "12px" }}>{tip}</div>}
       </div>
     </MobilePage>
   );
