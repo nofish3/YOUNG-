@@ -27,10 +27,10 @@ export function DiaryPage() {
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "190px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: "8px 0 0", fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>日记小阁楼</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>记录今天的心情</p>
-          <img src={appAssets.mascotNewspaper} alt="小精灵" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+          <img src={appAssets.mascotNewspaper} alt="小精灵" style={{ position: "absolute", right: "2px", bottom: "-10px", width: "162px", height: "162px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "14px 12px 12px" }}>

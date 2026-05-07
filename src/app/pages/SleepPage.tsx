@@ -11,6 +11,7 @@ export function SleepPage() {
   const [wakeCount, setWakeCount] = useState("1次");
   const [dream, setDream] = useState("偶尔");
   const [energy, setEnergy] = useState("一般");
+  const [remark, setRemark] = useState("");
   const [score, setScore] = useState(78);
 
   const generate = async () => {
@@ -23,10 +24,10 @@ export function SleepPage() {
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "182px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "190px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>安眠小侦探</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>睡眠评估与建议</p>
-          <img src={appAssets.mascotDefault} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-10px", width: "152px", height: "152px", objectFit: "contain" }} />
+          <img src={appAssets.mascotDefault} alt="小养" style={{ position: "absolute", right: "2px", bottom: "-10px", width: "162px", height: "162px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "12px" }}>
@@ -64,6 +65,11 @@ export function SleepPage() {
             </div>
           </div>
 
+          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "110px 1fr", gap: "8px", alignItems: "center" }}>
+            <div style={{ color: "#3F4A45", fontSize: "14px" }}>备注（可选）</div>
+            <input value={remark} onChange={(e) => setRemark(e.target.value)} placeholder="如：喝了咖啡 / 压力大等" style={{ height: "36px", borderRadius: "10px", border: "1px solid #EEF1EE", background: "#F8FAF8", padding: "0 10px", fontSize: "14px", color: "#5E6763" }} />
+          </div>
+
           <button onClick={generate} style={{ marginTop: "12px", width: "100%", height: "46px", border: "none", borderRadius: "23px", background: "#57B764", color: "#fff", fontSize: "20px", fontWeight: 700, cursor: "pointer" }}>生成睡眠报告</button>
         </Card>
 
@@ -83,7 +89,7 @@ export function SleepPage() {
             </div>
             <div style={{ background: "#FFF8E9", borderRadius: "12px", padding: "10px" }}>
               <div style={{ color: "#7F7566", fontSize: "13px" }}>睡眠评分</div>
-              <div style={{ color: "#53A95D", fontSize: "42px", fontWeight: 700 }}>{score}<span style={{ fontSize: "18px" }}>分</span></div>
+              <div style={{ color: "#53A95D", fontSize: "42px", fontWeight: 700 }}>{score}<span style={{ fontSize: "18px" }}>分</span> <span style={{ color: "#6CAE72", fontSize: "16px" }}>良好</span></div>
             </div>
           </div>
 

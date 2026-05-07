@@ -49,17 +49,17 @@ export function MeditationPage() {
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "190px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: "8px 0 0", fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>梦乡导航员</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>放松冥想与助眠</p>
-          <img src={appAssets.mascotDefault} alt="小精灵" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+          <img src={appAssets.mascotDefault} alt="小精灵" style={{ position: "absolute", right: "2px", bottom: "-10px", width: "164px", height: "164px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "12px" }}>
           <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 1. 场景选择</div>
           <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
             {scenes.map((s) => (
-              <button key={s.id} onClick={() => setScene(s.id)} style={{ borderRadius: "14px", border: s.id === scene ? "2px solid #61BD69" : "1px solid #E6EBE8", background: "#fff", padding: "0", overflow: "hidden", cursor: "pointer", textAlign: "left" }}>
+              <button key={s.id} onClick={() => setScene(s.id)} style={{ borderRadius: "14px", border: s.id === scene ? "2px solid #61BD69" : "1px solid #E6EBE8", background: "#fff", padding: "0", overflow: "hidden", cursor: "pointer", textAlign: "left", boxShadow: s.id === scene ? "0 8px 18px rgba(97,189,105,0.14)" : "none" }}>
                 <SceneThumb id={s.id} bg={s.bg} />
                 <div style={{ padding: "8px" }}>
                   <div style={{ fontSize: "16px", fontWeight: 700, color: "#2B3632" }}>{s.title}</div>
@@ -82,7 +82,7 @@ export function MeditationPage() {
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px" }}>
           <div style={{ fontSize: "18px", fontWeight: 700 }}>🍀 3. 正在播放</div>
           <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "86px 1fr auto", gap: "10px", alignItems: "center" }}>
-            <div style={{ width: "82px", height: "62px", borderRadius: "10px", background: "linear-gradient(180deg,#C3DBBF,#89AF85)" }} />
+            <div style={{ width: "82px", height: "62px", borderRadius: "10px", background: "linear-gradient(180deg,#C3DBBF,#89AF85)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.45)" }} />
             <div>
               <div style={{ fontSize: "18px", fontWeight: 700 }}>晚安舒缓冥想</div>
               <div style={{ marginTop: "2px", fontSize: "14px", color: "#6B7470" }}>放松身心，迎接美好睡眠</div>
@@ -112,8 +112,13 @@ export function MeditationPage() {
         </Card>
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px", background: "linear-gradient(180deg,#F5FBF7,#EFF8F2)" }}>
-          <div style={{ fontSize: "18px", fontWeight: 700, color: "#2F7F4E" }}>🍀 冥想小贴士</div>
-          <div style={{ marginTop: "8px", fontSize: "14px", lineHeight: 1.8, color: "#5E6763" }}>睡前10分钟的冥想，有助于放松身心，缓解压力，为高质量睡眠做好准备。</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 72px", gap: "8px", alignItems: "center" }}>
+            <div>
+              <div style={{ fontSize: "18px", fontWeight: 700, color: "#2F7F4E" }}>🍀 冥想小贴士</div>
+              <div style={{ marginTop: "8px", fontSize: "14px", lineHeight: 1.8, color: "#5E6763" }}>睡前10分钟的冥想，有助于放松身心，缓解压力，为高质量睡眠做好准备。</div>
+            </div>
+            <img src={appAssets.iconBook} alt="贴士" style={{ width: "66px", height: "66px", objectFit: "contain", justifySelf: "end" }} />
+          </div>
         </Card>
       </div>
     </MobilePage>

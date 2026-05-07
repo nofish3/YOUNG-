@@ -28,9 +28,9 @@ export function HomePage() {
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
         <Card style={{ minHeight: "182px", borderRadius: "24px", padding: "18px 18px 14px", position: "relative", overflow: "hidden" }}>
-          <h1 style={{ margin: 0, fontSize: "22px", lineHeight: 1.14, fontWeight: 800, color: "#245846", letterSpacing: "-0.01em", width: "58%" }}>Hi, 小养来啦</h1>
+          <h1 style={{ margin: 0, fontSize: "18px", lineHeight: 1.16, fontWeight: 800, color: "#245846", letterSpacing: "-0.01em", width: "62%" }}>Hi, 小养来啦</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5B6560" }}>今天也要好好照顾自己哦</p>
-          <img src={appAssets.mascotDefault} alt="小养" style={{ width: "126px", height: "126px", objectFit: "contain", position: "absolute", right: "10px", bottom: "4px" }} />
+          <img src={appAssets.mascotDefault} alt="小养" style={{ width: "134px", height: "134px", objectFit: "contain", position: "absolute", right: "10px", bottom: "2px" }} />
           <div style={{ position: "absolute", left: "14px", bottom: "18px", width: "66px", height: "66px", borderRadius: "999px", background: "rgba(143,203,143,0.13)" }} />
         </Card>
 
@@ -59,7 +59,7 @@ export function HomePage() {
             {todayRecs.map((item) => (
               <div key={item.label} style={{ minHeight: "56px", borderRadius: "14px", border: "1px solid rgba(105,114,109,0.16)", background: "#FFFFFF", display: "grid", gridTemplateColumns: "22px 1fr", alignItems: "center", padding: "8px 10px", gap: "8px" }}>
                 <img src={item.img} alt={item.label} style={{ width: "22px", height: "22px", objectFit: "contain" }} />
-                <div style={{ color: "#47A85D", fontSize: "14px", fontWeight: 700 }}>{item.label}</div>
+                <div style={{ color: "#47A85D", fontSize: "15px", fontWeight: 700 }}>{item.label}</div>
               </div>
             ))}
           </div>

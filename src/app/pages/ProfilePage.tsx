@@ -77,10 +77,10 @@ export function ProfilePage() {
   return (
     <MobilePage activeTab="profile">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "182px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "190px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>我的</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>管理你的健康信息与偏好</p>
-          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-10px", width: "152px", height: "152px", objectFit: "contain" }} />
+          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "2px", bottom: "-10px", width: "162px", height: "162px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "14px" }}>

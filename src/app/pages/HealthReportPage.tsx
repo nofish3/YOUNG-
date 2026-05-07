@@ -41,10 +41,10 @@ export function HealthReportPage() {
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "190px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>养生小报童</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>今日个性化养生建议</p>
-          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+          <img src={appAssets.mascotNewspaper} alt="小养" style={{ position: "absolute", right: "2px", bottom: "-10px", width: "162px", height: "162px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "14px" }}>
@@ -106,8 +106,8 @@ export function HealthReportPage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "12px", background: "linear-gradient(180deg,#F6FCF7,#EFF8F2)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "28px" }}>🍀</span>
-            <div style={{ fontSize: "38px", color: "#2F9D59", fontWeight: 700 }}>今日宜</div>
+            <span style={{ fontSize: "24px" }}>🍀</span>
+            <div style={{ fontSize: "22px", color: "#2F9D59", fontWeight: 700 }}>今日宜</div>
           </div>
           <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px" }}>
             {[

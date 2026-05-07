@@ -60,10 +60,10 @@ export function HabitPage() {
   return (
     <MobilePage activeTab="home">
       <div style={{ padding: "8px 12px 0" }}>
-        <div style={{ position: "relative", minHeight: "176px", padding: "18px 6px 0" }}>
+        <div style={{ position: "relative", minHeight: "182px", padding: "18px 6px 0" }}>
           <h1 style={{ margin: 0, fontSize: "28px", lineHeight: 1.08, fontWeight: 800, color: "#245846" }}>打卡小星球</h1>
           <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#5E6763" }}>养成你的轻养习惯</p>
-          <img src={appAssets.mascotDefault} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-8px", width: "146px", height: "146px", objectFit: "contain" }} />
+          <img src={appAssets.mascotDefault} alt="小养" style={{ position: "absolute", right: "4px", bottom: "-10px", width: "152px", height: "152px", objectFit: "contain" }} />
         </div>
 
         <Card style={{ borderRadius: "20px", padding: "12px" }}>
@@ -160,13 +160,23 @@ export function HabitPage() {
 
         <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
           <Card style={{ borderRadius: "18px", padding: "12px", background: "#FFFDF7" }}>
-            <div style={{ fontSize: "16px", color: "#2E3432" }}>连续打卡 🔥</div>
-            <div style={{ marginTop: "8px", color: "#F4A52C", fontSize: "46px", fontWeight: 700 }}>{streakDays}<span style={{ color: "#2D3532", fontSize: "22px" }}>天</span></div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 76px", gap: "6px", alignItems: "center" }}>
+              <div>
+                <div style={{ fontSize: "16px", color: "#2E3432" }}>连续打卡 🔥</div>
+                <div style={{ marginTop: "8px", color: "#F4A52C", fontSize: "46px", fontWeight: 700 }}>{streakDays}<span style={{ color: "#2D3532", fontSize: "22px" }}>天</span></div>
+              </div>
+              <img src={appAssets.iconBook} alt="连续打卡" style={{ width: "72px", height: "72px", objectFit: "contain", justifySelf: "end" }} />
+            </div>
             <div style={{ marginTop: "4px", fontSize: "14px", color: "#747D78" }}>继续加油，养成习惯！</div>
           </Card>
           <Card style={{ borderRadius: "18px", padding: "12px", background: "#F6F9FF" }}>
-            <div style={{ fontSize: "16px", color: "#2E3432" }}>本周勋章 🏅</div>
-            <div style={{ marginTop: "8px", color: "#4F87E4", fontSize: "46px", fontWeight: 700 }}>{weeklyBadges}<span style={{ color: "#2D3532", fontSize: "22px" }}>枚</span></div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 76px", gap: "6px", alignItems: "center" }}>
+              <div>
+                <div style={{ fontSize: "16px", color: "#2E3432" }}>本周勋章 🏅</div>
+                <div style={{ marginTop: "8px", color: "#4F87E4", fontSize: "46px", fontWeight: 700 }}>{weeklyBadges}<span style={{ color: "#2D3532", fontSize: "22px" }}>枚</span></div>
+              </div>
+              <img src={appAssets.iconPlanet} alt="勋章" style={{ width: "72px", height: "72px", objectFit: "contain", justifySelf: "end" }} />
+            </div>
             <div style={{ marginTop: "4px", fontSize: "14px", color: "#747D78" }}>超过58%的小养星球居民</div>
           </Card>
         </div>
