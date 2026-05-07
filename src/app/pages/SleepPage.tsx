@@ -87,7 +87,10 @@ export function SleepPage() {
           <div style={{ display: "grid", gridTemplateColumns: "88px 1fr", gap: "10px", alignItems: "center" }}>
             <img src={appAssets.mascotDefault} alt="小养" style={{ width: "82px", height: "82px", objectFit: "contain" }} />
             <div>
-              <div style={{ fontSize: "22px", fontWeight: 700 }}>今日睡眠报告</div>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <div style={{ fontSize: "22px", fontWeight: 700 }}>今日睡眠报告</div>
+                <span style={{ fontSize: "12px", color: "#6FB879", background: "#EFF9F1", borderRadius: "999px", padding: "2px 8px" }}>示例</span>
+              </div>
               <div style={{ marginTop: "4px", fontSize: "13px", color: "#73807A" }}>根据你的记录，小养为你生成如下评估</div>
             </div>
           </div>

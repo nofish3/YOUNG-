@@ -75,7 +75,10 @@ export function HealthReportPage() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
             <div style={{ borderRight: "1px solid rgba(105,114,109,0.15)", paddingRight: "10px" }}>
               <div style={{ fontSize: "16px", color: "#39443F" }}>今日状态</div>
-              <div style={{ marginTop: "8px", fontSize: "58px", color: "#32A75B", lineHeight: 1, fontWeight: 800 }}>{report.score}<span style={{ fontSize: "24px" }}>分</span></div>
+              <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "80px 1fr", alignItems: "center", gap: "4px" }}>
+                <div style={{ width: "70px", height: "70px", borderRadius: "999px", border: "10px solid #EFF7EF", borderTopColor: "#8FCB8F" }} />
+                <div style={{ fontSize: "58px", color: "#32A75B", lineHeight: 1, fontWeight: 800 }}>{report.score}<span style={{ fontSize: "24px" }}>分</span></div>
+              </div>
               <div style={{ marginTop: "8px", background: "#8FCB8F", borderRadius: "999px", color: "#fff", fontSize: "13px", fontWeight: 600, width: "fit-content", padding: "5px 12px" }}>{report.status_summary}</div>
             </div>
             <div>

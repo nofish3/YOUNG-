@@ -62,7 +62,10 @@ export function MedicalPage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ fontSize: "16px", fontWeight: 700 }}>我的提问</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", fontWeight: 700 }}>
+              <span style={{ width: "22px", height: "22px", borderRadius: "999px", background: "#EAF7EC", color: "#54AC62", display: "grid", placeItems: "center", fontSize: "14px" }}>?</span>
+              我的提问
+            </div>
             <span style={{ fontSize: "14px", color: "#A4ACB4" }}>刚刚 ›</span>
           </div>
           <div style={{ marginTop: "8px", fontSize: "16px", color: "#444D49" }}>{myQuestion}</div>
@@ -86,7 +89,10 @@ export function MedicalPage() {
 
         <Card style={{ marginTop: "10px", borderRadius: "20px", padding: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ fontSize: "16px", fontWeight: 700 }}>相关科普</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", fontWeight: 700 }}>
+              <span style={{ color: "#4AA75D" }}>📗</span>
+              相关科普
+            </div>
             <span style={{ color: "#9BA3AB", fontSize: "14px" }}>更多 ›</span>
           </div>
           <div style={{ marginTop: "10px", display: "grid", gap: "10px" }}>

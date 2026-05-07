@@ -66,10 +66,10 @@ export function ProfilePage() {
 
   const menuItems = useMemo(
     () => [
-      { key: "profile", label: "个人资料", icon: "👤" },
-      { key: "history", label: "历史记录", icon: "🕘" },
-      { key: "reports", label: "我的报告", icon: "📄" },
-      { key: "settings", label: "设置", icon: "⚙️" },
+      { key: "profile", label: "个人资料", icon: appAssets.mascotAvatar, bg: "#ECF9EE" },
+      { key: "history", label: "历史记录", icon: appAssets.iconMoon, bg: "#EFF4FF" },
+      { key: "reports", label: "我的报告", icon: appAssets.iconBook, bg: "#FFF4DC" },
+      { key: "settings", label: "设置", icon: appAssets.iconCloud, bg: "#F2F4F7" },
     ] as const,
     []
   );
@@ -150,7 +150,9 @@ export function ProfilePage() {
                 color: "#2f3835",
               }}
             >
-              <span>{item.icon}</span>
+              <span style={{ width: "22px", height: "22px", borderRadius: "999px", background: item.bg, display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <img src={item.icon} alt={item.label} style={{ width: "16px", height: "16px", objectFit: "contain" }} />
+              </span>
               <span>{item.label}</span>
               <span style={{ color: "#A2A9B0", fontSize: "20px" }}>›</span>
             </button>
